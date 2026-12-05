@@ -93,7 +93,7 @@ export default function PdfViewer({ documentId, pages, page, onPage, highlights,
         </div>
       </div>
       <div className="pdf-scroll">
-        <div className="pdf-page" style={{ width: `${zoom * 100}%`, aspectRatio: `${info.width} / ${info.height}` }}>
+        <div className={`pdf-page${highlights.some((h) => h.key === selectedKey) ? " has-selected" : ""}`} style={{ width: `${zoom * 100}%`, aspectRatio: `${info.width} / ${info.height}` }}>
           <img
             src={pageUrl(documentId, page)}
             alt={`Page ${page} of the source document`}
@@ -115,7 +115,8 @@ export default function PdfViewer({ documentId, pages, page, onPage, highlights,
                   ref={selected && index === 0 ? selectedRef : undefined}
                   className={`hl tone-${highlight.tone}${selected ? " selected" : ""}`}
                   title={highlight.label}
-                  aria-label={highlight.label}
+                  aria-label={selected ? `Selected: ${highlight.label}` : highlight.label}
+                  aria-current={selected ? "true" : undefined}
                   style={{
                     left: left(rect[0] - 1.5),
                     top: top(rect[1] - 0.5),

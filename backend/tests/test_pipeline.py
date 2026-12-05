@@ -28,15 +28,20 @@ def test_regression_fixture_has_no_failures():
     assert result["failures"] == []
 
 
-@pytest.mark.parametrize("text", ["During continuous discharge, the battery-case temperature shall not exceed 60 degrees Celsius.",
-                                  "The relay shall open within 50 ms, and the indicator shall illuminate within 2 s."])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "During continuous discharge, the battery-case temperature shall not exceed 60 degrees Celsius.",
+        "The relay shall open within 50 ms, and the indicator shall illuminate within 2 s.",
+    ],
+)
 def test_offsets_are_exact(text):
     result = analyze_text(text)
     for item in result["records"]:
         evidence = item["record"]["evidence"]
-        assert result["source"][evidence["start_char"]:evidence["end_char"]] == evidence["quoted_text"]
+        assert result["source"][evidence["start_char"] : evidence["end_char"]] == evidence["quoted_text"]
         for constraint in item["record"]["constraints"]:
-            assert result["source"][constraint["start_char"]:constraint["end_char"]] == constraint["surface_text"]
+            assert result["source"][constraint["start_char"] : constraint["end_char"]] == constraint["surface_text"]
         assert item["validation"]["source_alignment_status"] == "verified"
 
 
@@ -116,14 +121,21 @@ def test_full_api_flow_with_sample_pdf():
 
     target = next(r for r in records if "shall not exceed 60" in r["record"]["evidence"]["quoted_text"])
     constraint = target["record"]["constraints"][0]
-    bad = client.patch(f"/api/records/{target['id']}", json={"reviewer": "t", "elapsed_ms": 1500, "constraints": [{**constraint, "operator": ">="}]}).json()
+    bad = client.patch(
+        f"/api/records/{target['id']}", json={"reviewer": "t", "elapsed_ms": 1500, "constraints": [{**constraint, "operator": ">="}]}
+    ).json()
     assert bad["review_status"] == "unreviewed" and bad["validation"]["overall"] == "abstain"
     assert client.get(f"/api/documents/{doc_id}/export?format=jsonl&scope=approved").text == ""
     restored = client.post(f"/api/records/{target['id']}/restore").json()
     assert restored["review_status"] == "unreviewed" and restored["validation"]["overall"] == "pass"
     assert len(client.get(f"/api/records/{target['id']}/history").json()) == 2
 
-    assert client.post(f"/api/records/{target['id']}/decision", json={"decision": "accepted", "reviewer": "t", "elapsed_ms": 900}).json()["review_status"] == "accepted"
+    assert (
+        client.post(f"/api/records/{target['id']}/decision", json={"decision": "accepted", "reviewer": "t", "elapsed_ms": 900}).json()[
+            "review_status"
+        ]
+        == "accepted"
+    )
     exported = client.get(f"/api/documents/{doc_id}/export?format=jsonl&scope=approved").text.strip().splitlines()
     assert len(exported) == 1
     assert "requirement_id" in client.get(f"/api/documents/{doc_id}/export?format=csv&scope=all").text
@@ -140,3 +152,10 @@ def test_full_api_flow_with_sample_pdf():
     assert client.post("/api/documents", files={"file": ("x.pdf", b"not a pdf")}).status_code == 415
     assert client.delete(f"/api/documents/{doc_id}").status_code == 204
     assert client.get(f"/api/documents/{doc_id}").status_code == 404
+
+
+def test_unit_needs_word_boundary_on_both_sides():
+    from engireq.units import UNIT_RE
+
+    assert UNIT_RE.search("no fewer than 500 mating cycles") is None
+    assert UNIT_RE.search("at least 5 kg") is not None

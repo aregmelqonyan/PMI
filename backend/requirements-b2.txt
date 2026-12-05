@@ -1,0 +1,5 @@
+# Optional: only needed to train B2 or to compute its predictions. The app and its evaluation run without these.
+# Install with: .venv/bin/python -m pip install -r requirements-b2.txt
+torch==2.11.0
+transformers==4.57.6
+tokenizers==0.22.2

@@ -1,4 +1,5 @@
 """Generates a clearly labeled synthetic specification so the app can be tried without any licensed PDF."""
+
 from __future__ import annotations
 
 import pymupdf as fitz
@@ -10,14 +11,23 @@ _PAGES: list[list[tuple[str, str]]] = [
         ("title", "Battery Subsystem Specification (SYNTHETIC DEMO)"),
         ("body", "This document is fictional. It was written to exercise the EngiReq-AI pilot and describes no real hardware."),
         ("h", "1 Scope"),
-        ("body", "This specification defines the design requirements for the battery subsystem of a fictional surface rover. "
-                 "In this document the word \"shall\" indicates a binding requirement."),
+        (
+            "body",
+            "This specification defines the design requirements for the battery subsystem of a fictional surface rover. "
+            'In this document the word "shall" indicates a binding requirement.',
+        ),
         ("h", "2 Performance Requirements"),
-        ("body", "The battery subsystem shall support operation for at least 120 minutes under nominal conditions. "
-                 "During continuous discharge, the battery-case temperature shall not exceed 60 degrees Celsius."),
+        (
+            "body",
+            "The battery subsystem shall support operation for at least 120 minutes under nominal conditions. "
+            "During continuous discharge, the battery-case temperature shall not exceed 60 degrees Celsius.",
+        ),
         ("body", "The total mass of the battery pack shall be no more than 18.5 kg."),
         ("body", "The bus voltage shall be 28 V ± 2 V."),
-        ("body", "The charger shall operate between -20 °C and 45 °C, and the discharge circuit shall disconnect the load within 50 ms after an overcurrent event."),
+        (
+            "body",
+            "The charger shall operate between -20 °C and 45 °C, and the discharge circuit shall disconnect the load within 50 ms after an overcurrent event.",  # noqa: E501
+        ),
         ("body", "The battery subsystem should be lightweight."),
         ("body", "Maximum allowable load: 150 N"),
         ("h", "3 Safety Requirements"),
@@ -29,8 +39,11 @@ _PAGES: list[list[tuple[str, str]]] = [
     ],
     [
         ("h", "4 Interface and Environmental Requirements"),
-        ("body", "The telemetry interface shall report state of charge at a rate of at least 1 Hz. "
-                 "It is recommended that diagnostic logs be retained for later analysis."),
+        (
+            "body",
+            "The telemetry interface shall report state of charge at a rate of at least 1 Hz. "
+            "It is recommended that diagnostic logs be retained for later analysis.",
+        ),
         ("body", "The connector shall withstand no fewer than 500 mating cycles, unless replaced during scheduled maintenance."),
         ("body", "The radiator pressure shall not be less than 101 kPa."),
         ("body", "The heater power shall be TBD W during lunar night."),
@@ -51,6 +64,7 @@ _STYLES = {
 
 
 def build_sample_pdf() -> bytes:
+    """The synthetic battery-subsystem specification used for demos and tests (byte-stable)."""
     margin = 64
     with PDF_LOCK:
         doc = fitz.open()

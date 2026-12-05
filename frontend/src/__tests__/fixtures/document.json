@@ -1,0 +1,57 @@
+{
+ "ai_records": {
+  "accepted": 0,
+  "edited": 0,
+  "rejected": 0,
+  "reviewed": 0,
+  "total": 0
+ },
+ "external_ok": false,
+ "filename": "synthetic-battery-subsystem-spec.pdf",
+ "id": "doc_4ae67e64c1",
+ "method": "B0-rules@0.1.0",
+ "page_count": 2,
+ "page_reports": [
+  {
+   "characters": 1198,
+   "page": 1,
+   "status": "processed",
+   "warnings": []
+  },
+  {
+   "characters": 746,
+   "page": 2,
+   "status": "processed",
+   "warnings": []
+  }
+ ],
+ "pages": [
+  {
+   "height": 842.0,
+   "page": 1,
+   "width": 595.0
+  },
+  {
+   "height": 842.0,
+   "page": 2,
+   "width": 595.0
+  }
+ ],
+ "partition": "unassigned",
+ "passages": {
+  "labeled": 0,
+  "total": 31
+ },
+ "records": {
+  "accepted": 0,
+  "edited": 0,
+  "rejected": 0,
+  "reviewed": 0,
+  "total": 15
+ },
+ "scanned_pages": [],
+ "sha256": "4ae67e64c1d109e55ba97e4b34be4fa191e16a18f40cd3b107beefaca1dd1846",
+ "synthetic": true,
+ "uploaded_at": "2026-12-05T10:25:14+00:00",
+ "warnings": []
+}

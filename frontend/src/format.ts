@@ -40,6 +40,13 @@ export function duration(ms: number | null | undefined): string {
   return `${Math.floor(ms / 60_000)} min ${Math.round((ms % 60_000) / 1000)} s`;
 }
 
+export function money(usd: number | null | undefined): string {
+  if (usd === null || usd === undefined) return "—";
+  return usd < 0.01 ? `$${usd.toFixed(4)}` : `$${usd.toFixed(2)}`;
+}
+
+export const compactNumber = (value: number) => value.toLocaleString("en-US", { notation: "compact", maximumFractionDigits: 1 });
+
 export function dateTime(value: string): string {
   return new Date(value).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 }

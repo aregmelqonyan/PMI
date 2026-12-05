@@ -1,0 +1,1194 @@
+[
+ {
+  "case": "illegal operator symbol ≤",
+  "validation": {
+   "checks": [
+    {
+     "detail": "constraints.0.operator: Input should be '<=', '<', '>=', '>' or '='",
+     "id": "schema",
+     "label": "Schema",
+     "status": "fail"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "invalid",
+   "source_alignment_status": "not_checked"
+  }
+ },
+ {
+  "case": "illegal operator =<",
+  "validation": {
+   "checks": [
+    {
+     "detail": "constraints.0.operator: Input should be '<=', '<', '>=', '>' or '='",
+     "id": "schema",
+     "label": "Schema",
+     "status": "fail"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "invalid",
+   "source_alignment_status": "not_checked"
+  }
+ },
+ {
+  "case": "missing operator",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: no operator. The comparison is not stated, so it cannot be checked.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "missing value",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: no value. A limit needs a number; an open value is not filled in.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "reversed operator",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: Source wording sets an upper limit, but the operator is >=.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "strict operator for inclusive wording",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: Source wording includes the limit itself, but the operator < excludes it.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "unit not canonical (kilograms)",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: “kilograms” is not a recognized unit.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "unknown unit (lbs)",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: “lbs” is not a recognized unit.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "missing unit",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: “not exceed 2,5 kg” states a unit but the record has none.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "unit of another quantity",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: unit degC does not appear in “not exceed 2,5 kg”.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "decimal comma misread (25)",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: value 25 does not appear in “not exceed 2,5 kg”.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "sign changed",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: value -2.5 does not appear in “not exceed 2,5 kg”.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "value converted to grams, unit kept",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: value 2500 does not appear in “not exceed 2,5 kg”.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "value and unit converted to grams",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: value 2500 does not appear in “not exceed 2,5 kg”. Constraint 1: unit g does not appear in “not exceed 2,5 kg”.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "tolerance not in the text",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: tolerance 0.1 does not appear in “not exceed 2,5 kg”.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "constraint offsets shifted",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: “not exceed 2,5 kg” is not inside the evidence span.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "constraint words altered",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: “not exceed 25 kg” is not inside the evidence span.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "evidence offsets shifted",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quoted text does not occur at the stated offsets.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "fail"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Each value, unit and operator agrees with its quoted words.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "pass"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "evidence quote altered",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quoted text does not occur at the stated offsets.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "fail"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Each value, unit and operator agrees with its quoted words.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "pass"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "field not worded as in the source",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Not found in the quote: component. Values must be copied, not inferred.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "fail"
+    },
+    {
+     "detail": "Each value, unit and operator agrees with its quoted words.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "pass"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "sign dropped from a negative value",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–49.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: value 20 does not appear in “at least −20 °C”.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "No ambiguity patterns were found.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "pass"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "Fahrenheit converted to Celsius",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–48.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: value 60 does not appear in “not exceed 140 °F”. Constraint 1: unit degC does not appear in “not exceed 140 °F”.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "No ambiguity patterns were found.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "pass"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "Celsius relabelled as kelvin",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–44.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: unit K does not appear in “not exceed 60 °C”.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "No ambiguity patterns were found.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "pass"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "inclusive operator for strict wording",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–35.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: Source wording excludes the limit itself, but the operator <= includes it.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "No ambiguity patterns were found.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "pass"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "strict symbol < replaced by <=",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–27.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: Source wording excludes the limit itself, but the operator <= includes it.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "No ambiguity patterns were found.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "pass"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "inclusive symbol ≤ replaced by <",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–27.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: Source wording includes the limit itself, but the operator < excludes it.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "No ambiguity patterns were found.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "pass"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "lower bound turned strict",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–35.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: Source wording includes the limit itself, but the operator > excludes it.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "No ambiguity patterns were found.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "pass"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "postfix 'or less' read as equality",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: Source wording sets an upper limit, but the operator is =.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "No ambiguity patterns were found.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "pass"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "postfix 'maximum' reversed",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–33.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: Source wording sets an upper limit, but the operator is >=.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "No ambiguity patterns were found.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "pass"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "implicit maximum reversed",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–29.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: Source wording sets an upper limit, but the operator is >=.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "No modal verb, inferred from a limit pattern.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ },
+ {
+  "case": "decimal grouping misread (1000.5 as 1.0005)",
+  "validation": {
+   "checks": [
+    {
+     "detail": "All fields have the expected types and allowed values.",
+     "id": "schema",
+     "label": "Schema",
+     "status": "pass"
+    },
+    {
+     "detail": "The quote is identical to source characters 0–41.",
+     "id": "span",
+     "label": "Exact source span",
+     "status": "pass"
+    },
+    {
+     "detail": "Every text field appears in the quoted source.",
+     "id": "grounding",
+     "label": "Fields worded as in source",
+     "status": "pass"
+    },
+    {
+     "detail": "Constraint 1: value 1.0005 does not appear in “not exceed 1.000,5 Pa”.",
+     "id": "constraints",
+     "label": "Value, unit and operator",
+     "status": "fail"
+    },
+    {
+     "detail": "Decimal comma was interpreted as a decimal point.",
+     "id": "quality",
+     "label": "Expert attention",
+     "status": "warn"
+    }
+   ],
+   "overall": "abstain",
+   "schema_status": "valid",
+   "source_alignment_status": "failed"
+  }
+ }
+]

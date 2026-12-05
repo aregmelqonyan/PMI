@@ -1,0 +1,2228 @@
+{
+ "blocks": [
+  {
+   "block_id": "p001b001",
+   "page": 1,
+   "text": "Battery Subsystem Specification (SYNTHETIC DEMO)"
+  },
+  {
+   "block_id": "p001b002",
+   "page": 1,
+   "text": "This document is fictional. It was written to exercise the EngiReq-AI pilot and describes no real hardware."
+  },
+  {
+   "block_id": "p001b003",
+   "page": 1,
+   "text": "1 Scope"
+  },
+  {
+   "block_id": "p001b004",
+   "page": 1,
+   "text": "This specification defines the design requirements for the battery subsystem of a fictional surface rover. In this document the word \"shall\" indicates a binding requirement."
+  },
+  {
+   "block_id": "p001b005",
+   "page": 1,
+   "text": "2 Performance Requirements"
+  },
+  {
+   "block_id": "p001b006",
+   "page": 1,
+   "text": "The battery subsystem shall support operation for at least 120 minutes under nominal conditions. During continuous discharge, the battery-case temperature shall not exceed 60 degrees Celsius."
+  },
+  {
+   "block_id": "p001b007",
+   "page": 1,
+   "text": "The total mass of the battery pack shall be no more than 18.5 kg."
+  },
+  {
+   "block_id": "p001b008",
+   "page": 1,
+   "text": "The bus voltage shall be 28 V ± 2 V."
+  },
+  {
+   "block_id": "p001b009",
+   "page": 1,
+   "text": "The charger shall operate between -20 °C and 45 °C, and the discharge circuit shall disconnect the load within 50 ms after an overcurrent event."
+  },
+  {
+   "block_id": "p001b010",
+   "page": 1,
+   "text": "The battery subsystem should be lightweight."
+  },
+  {
+   "block_id": "p001b011",
+   "page": 1,
+   "text": "Maximum allowable load: 150 N"
+  },
+  {
+   "block_id": "p001b012",
+   "page": 1,
+   "text": "3 Safety Requirements"
+  },
+  {
+   "block_id": "p001b013",
+   "page": 1,
+   "text": "The battery management unit shall not permit charging if any cell temperature is below 0 °C."
+  },
+  {
+   "block_id": "p001b014",
+   "page": 1,
+   "text": "The enclosure shall provide adequate protection against electrolyte leakage."
+  },
+  {
+   "block_id": "p001b015",
+   "page": 1,
+   "text": "The emergency disconnect shall meet the following:"
+  },
+  {
+   "block_id": "p001b016",
+   "page": 1,
+   "text": "a) open the main contactor within 20 ms;"
+  },
+  {
+   "block_id": "p001b017",
+   "page": 1,
+   "text": "b) remain open until a manual reset is performed."
+  },
+  {
+   "block_id": "p002b001",
+   "page": 2,
+   "text": "4 Interface and Environmental Requirements"
+  },
+  {
+   "block_id": "p002b002",
+   "page": 2,
+   "text": "The telemetry interface shall report state of charge at a rate of at least 1 Hz. It is recommended that diagnostic logs be retained for later analysis."
+  },
+  {
+   "block_id": "p002b003",
+   "page": 2,
+   "text": "The connector shall withstand no fewer than 500 mating cycles, unless replaced during scheduled maintenance."
+  },
+  {
+   "block_id": "p002b004",
+   "page": 2,
+   "text": "The radiator pressure shall not be less than 101 kPa."
+  },
+  {
+   "block_id": "p002b005",
+   "page": 2,
+   "text": "The heater power shall be TBD W during lunar night."
+  },
+  {
+   "block_id": "p002b006",
+   "page": 2,
+   "text": "Note: Thermal margins shall be reviewed by the design authority before each test campaign."
+  },
+  {
+   "block_id": "p002b007",
+   "page": 2,
+   "text": "For example, a pack might reach 40 °C after two hours of operation."
+  },
+  {
+   "block_id": "p002b008",
+   "page": 2,
+   "text": "The maintenance team may replace individual modules in the field."
+  },
+  {
+   "block_id": "p002b009",
+   "page": 2,
+   "text": "5 Verification"
+  },
+  {
+   "block_id": "p002b010",
+   "page": 2,
+   "text": "All requirements in this document are verified by test or analysis as described in the verification plan."
+  }
+ ],
+ "pages": [
+  {
+   "height": 842.0,
+   "page": 1,
+   "width": 595.0
+  },
+  {
+   "height": 842.0,
+   "page": 2,
+   "width": 595.0
+  }
+ ],
+ "passages": [
+  {
+   "block_id": "p001b001",
+   "detected": false,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 48,
+   "modality": "informational",
+   "page": 1,
+   "reason": "No requirement cue",
+   "record_ids": [],
+   "rects": [
+    [
+     64.0,
+     72.0,
+     496.63,
+     95.41
+    ]
+   ],
+   "section": null,
+   "span_id": "doc_4ae67e64c1:p01:p001b001:0001",
+   "start_char": 0,
+   "text": "Battery Subsystem Specification (SYNTHETIC DEMO)"
+  },
+  {
+   "block_id": "p001b002",
+   "detected": false,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 27,
+   "modality": "informational",
+   "page": 1,
+   "reason": "No requirement cue",
+   "record_ids": [],
+   "rects": [
+    [
+     64.0,
+     128.14,
+     184.79,
+     142.57
+    ]
+   ],
+   "section": null,
+   "span_id": "doc_4ae67e64c1:p01:p001b002:0002",
+   "start_char": 0,
+   "text": "This document is fictional."
+  },
+  {
+   "block_id": "p001b002",
+   "detected": false,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 107,
+   "modality": "informational",
+   "page": 1,
+   "reason": "No requirement cue",
+   "record_ids": [],
+   "rects": [
+    [
+     187.71,
+     128.14,
+     502.26,
+     142.57
+    ],
+    [
+     64.0,
+     143.38,
+     110.68,
+     157.81
+    ]
+   ],
+   "section": null,
+   "span_id": "doc_4ae67e64c1:p01:p001b002:0003",
+   "start_char": 28,
+   "text": "It was written to exercise the EngiReq-AI pilot and describes no real hardware."
+  },
+  {
+   "block_id": "p001b003",
+   "detected": false,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 7,
+   "modality": "informational",
+   "page": 1,
+   "reason": "Section heading",
+   "record_ids": [],
+   "rects": [
+    [
+     64.0,
+     171.96,
+     111.94,
+     189.17
+    ]
+   ],
+   "section": "1 Scope",
+   "span_id": "doc_4ae67e64c1:p01:p001b003:0004",
+   "start_char": 0,
+   "text": "1 Scope"
+  },
+  {
+   "block_id": "p001b004",
+   "detected": false,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 106,
+   "modality": "informational",
+   "page": 1,
+   "reason": "No requirement cue",
+   "record_ids": [],
+   "rects": [
+    [
+     64.0,
+     207.71,
+     513.95,
+     222.14
+    ],
+    [
+     64.0,
+     222.95,
+     90.84,
+     237.38
+    ]
+   ],
+   "section": "1 Scope",
+   "span_id": "doc_4ae67e64c1:p01:p001b004:0005",
+   "start_char": 0,
+   "text": "This specification defines the design requirements for the battery subsystem of a fictional surface rover."
+  },
+  {
+   "block_id": "p001b004",
+   "detected": false,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 173,
+   "modality": "informational",
+   "page": 1,
+   "reason": "Defines or mentions a modal verb",
+   "record_ids": [],
+   "rects": [
+    [
+     93.76,
+     222.95,
+     397.68,
+     237.38
+    ]
+   ],
+   "section": "1 Scope",
+   "span_id": "doc_4ae67e64c1:p01:p001b004:0006",
+   "start_char": 107,
+   "text": "In this document the word \"shall\" indicates a binding requirement."
+  },
+  {
+   "block_id": "p001b005",
+   "detected": false,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 26,
+   "modality": "informational",
+   "page": 1,
+   "reason": "Section heading",
+   "record_ids": [],
+   "rects": [
+    [
+     64.0,
+     251.53,
+     237.66,
+     268.74
+    ]
+   ],
+   "section": "2 Performance Requirements",
+   "span_id": "doc_4ae67e64c1:p01:p001b005:0007",
+   "start_char": 0,
+   "text": "2 Performance Requirements"
+  },
+  {
+   "block_id": "p001b006",
+   "detected": true,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 96,
+   "modality": "mandatory",
+   "page": 1,
+   "reason": "Mandatory modal cue",
+   "record_ids": [
+    "req_4ae67e64c1_001"
+   ],
+   "rects": [
+    [
+     64.0,
+     287.28,
+     513.96,
+     301.71
+    ]
+   ],
+   "section": "2 Performance Requirements",
+   "span_id": "doc_4ae67e64c1:p01:p001b006:0008",
+   "start_char": 0,
+   "text": "The battery subsystem shall support operation for at least 120 minutes under nominal conditions."
+  },
+  {
+   "block_id": "p001b006",
+   "detected": true,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 191,
+   "modality": "mandatory",
+   "page": 1,
+   "reason": "Mandatory modal cue",
+   "record_ids": [
+    "req_4ae67e64c1_002"
+   ],
+   "rects": [
+    [
+     64.0,
+     302.52,
+     512.2,
+     316.95
+    ]
+   ],
+   "section": "2 Performance Requirements",
+   "span_id": "doc_4ae67e64c1:p01:p001b006:0009",
+   "start_char": 97,
+   "text": "During continuous discharge, the battery-case temperature shall not exceed 60 degrees Celsius."
+  },
+  {
+   "block_id": "p001b007",
+   "detected": true,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 65,
+   "modality": "mandatory",
+   "page": 1,
+   "reason": "Mandatory modal cue",
+   "record_ids": [
+    "req_4ae67e64c1_003"
+   ],
+   "rects": [
+    [
+     64.0,
+     331.1,
+     366.33,
+     345.53
+    ]
+   ],
+   "section": "2 Performance Requirements",
+   "span_id": "doc_4ae67e64c1:p01:p001b007:0010",
+   "start_char": 0,
+   "text": "The total mass of the battery pack shall be no more than 18.5 kg."
+  },
+  {
+   "block_id": "p001b008",
+   "detected": true,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 36,
+   "modality": "mandatory",
+   "page": 1,
+   "reason": "Mandatory modal cue",
+   "record_ids": [
+    "req_4ae67e64c1_004"
+   ],
+   "rects": [
+    [
+     64.0,
+     360.01,
+     232.98,
+     374.44
+    ]
+   ],
+   "section": "2 Performance Requirements",
+   "span_id": "doc_4ae67e64c1:p01:p001b008:0011",
+   "start_char": 0,
+   "text": "The bus voltage shall be 28 V ± 2 V."
+  },
+  {
+   "block_id": "p001b009",
+   "detected": true,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 144,
+   "modality": "mandatory",
+   "page": 1,
+   "reason": "Mandatory modal cue",
+   "record_ids": [
+    "req_4ae67e64c1_005",
+    "req_4ae67e64c1_006"
+   ],
+   "rects": [
+    [
+     64.0,
+     388.92,
+     523.53,
+     403.35
+    ],
+    [
+     64.0,
+     404.16,
+     271.18,
+     418.59
+    ]
+   ],
+   "section": "2 Performance Requirements",
+   "span_id": "doc_4ae67e64c1:p01:p001b009:0012",
+   "start_char": 0,
+   "text": "The charger shall operate between -20 °C and 45 °C, and the discharge circuit shall disconnect the load within 50 ms after an overcurrent event."
+  },
+  {
+   "block_id": "p001b010",
+   "detected": false,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 44,
+   "modality": "recommended",
+   "page": 1,
+   "reason": "Recommendation, not a binding requirement",
+   "record_ids": [],
+   "rects": [
+    [
+     64.0,
+     432.74,
+     274.09,
+     447.17
+    ]
+   ],
+   "section": "2 Performance Requirements",
+   "span_id": "doc_4ae67e64c1:p01:p001b010:0013",
+   "start_char": 0,
+   "text": "The battery subsystem should be lightweight."
+  },
+  {
+   "block_id": "p001b011",
+   "detected": true,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 29,
+   "modality": "mandatory",
+   "page": 1,
+   "reason": "Implicit limit pattern",
+   "record_ids": [
+    "req_4ae67e64c1_007"
+   ],
+   "rects": [
+    [
+     64.0,
+     461.65,
+     212.8,
+     476.08
+    ]
+   ],
+   "section": "2 Performance Requirements",
+   "span_id": "doc_4ae67e64c1:p01:p001b011:0014",
+   "start_char": 0,
+   "text": "Maximum allowable load: 150 N"
+  },
+  {
+   "block_id": "p001b012",
+   "detected": false,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 21,
+   "modality": "informational",
+   "page": 1,
+   "reason": "Section heading",
+   "record_ids": [],
+   "rects": [
+    [
+     64.0,
+     490.56,
+     198.76,
+     507.77
+    ]
+   ],
+   "section": "3 Safety Requirements",
+   "span_id": "doc_4ae67e64c1:p01:p001b012:0015",
+   "start_char": 0,
+   "text": "3 Safety Requirements"
+  },
+  {
+   "block_id": "p001b013",
+   "detected": true,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 92,
+   "modality": "mandatory",
+   "page": 1,
+   "reason": "Mandatory modal cue",
+   "record_ids": [
+    "req_4ae67e64c1_008"
+   ],
+   "rects": [
+    [
+     64.0,
+     526.31,
+     491.88,
+     540.74
+    ]
+   ],
+   "section": "3 Safety Requirements",
+   "span_id": "doc_4ae67e64c1:p01:p001b013:0016",
+   "start_char": 0,
+   "text": "The battery management unit shall not permit charging if any cell temperature is below 0 °C."
+  },
+  {
+   "block_id": "p001b014",
+   "detected": true,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 76,
+   "modality": "mandatory",
+   "page": 1,
+   "reason": "Mandatory modal cue",
+   "record_ids": [
+    "req_4ae67e64c1_009"
+   ],
+   "rects": [
+    [
+     64.0,
+     555.22,
+     418.26,
+     569.65
+    ]
+   ],
+   "section": "3 Safety Requirements",
+   "span_id": "doc_4ae67e64c1:p01:p001b014:0017",
+   "start_char": 0,
+   "text": "The enclosure shall provide adequate protection against electrolyte leakage."
+  },
+  {
+   "block_id": "p001b015",
+   "detected": true,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 50,
+   "modality": "mandatory",
+   "page": 1,
+   "reason": "Mandatory list stem; items become records",
+   "record_ids": [],
+   "rects": [
+    [
+     64.0,
+     584.13,
+     305.02,
+     598.56
+    ]
+   ],
+   "section": "3 Safety Requirements",
+   "span_id": "doc_4ae67e64c1:p01:p001b015:0018",
+   "start_char": 0,
+   "text": "The emergency disconnect shall meet the following:"
+  },
+  {
+   "block_id": "p001b016",
+   "detected": true,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 40,
+   "modality": "mandatory",
+   "page": 1,
+   "reason": "List item under a mandatory stem",
+   "record_ids": [
+    "req_4ae67e64c1_010"
+   ],
+   "rects": [
+    [
+     82.0,
+     613.04,
+     271.08,
+     627.47
+    ]
+   ],
+   "section": "3 Safety Requirements",
+   "span_id": "doc_4ae67e64c1:p01:p001b016:0019",
+   "start_char": 0,
+   "text": "a) open the main contactor within 20 ms;"
+  },
+  {
+   "block_id": "p001b017",
+   "detected": true,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 49,
+   "modality": "mandatory",
+   "page": 1,
+   "reason": "List item under a mandatory stem",
+   "record_ids": [
+    "req_4ae67e64c1_011"
+   ],
+   "rects": [
+    [
+     82.0,
+     637.95,
+     311.34,
+     652.38
+    ]
+   ],
+   "section": "3 Safety Requirements",
+   "span_id": "doc_4ae67e64c1:p01:p001b017:0020",
+   "start_char": 0,
+   "text": "b) remain open until a manual reset is performed."
+  },
+  {
+   "block_id": "p002b001",
+   "detected": false,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 42,
+   "modality": "informational",
+   "page": 2,
+   "reason": "Section heading",
+   "record_ids": [],
+   "rects": [
+    [
+     64.0,
+     72.0,
+     329.35,
+     89.21
+    ]
+   ],
+   "section": "4 Interface and Environmental Requirements",
+   "span_id": "doc_4ae67e64c1:p02:p002b001:0021",
+   "start_char": 0,
+   "text": "4 Interface and Environmental Requirements"
+  },
+  {
+   "block_id": "p002b002",
+   "detected": true,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 80,
+   "modality": "mandatory",
+   "page": 2,
+   "reason": "Mandatory modal cue",
+   "record_ids": [
+    "req_4ae67e64c1_012"
+   ],
+   "rects": [
+    [
+     64.0,
+     107.75,
+     415.92,
+     122.18
+    ]
+   ],
+   "section": "4 Interface and Environmental Requirements",
+   "span_id": "doc_4ae67e64c1:p02:p002b002:0022",
+   "start_char": 0,
+   "text": "The telemetry interface shall report state of charge at a rate of at least 1 Hz."
+  },
+  {
+   "block_id": "p002b002",
+   "detected": false,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 151,
+   "modality": "recommended",
+   "page": 2,
+   "reason": "Recommendation, not a binding requirement",
+   "record_ids": [],
+   "rects": [
+    [
+     418.84,
+     107.75,
+     525.63,
+     122.18
+    ],
+    [
+     64.0,
+     122.99,
+     271.18,
+     137.42
+    ]
+   ],
+   "section": "4 Interface and Environmental Requirements",
+   "span_id": "doc_4ae67e64c1:p02:p002b002:0023",
+   "start_char": 81,
+   "text": "It is recommended that diagnostic logs be retained for later analysis."
+  },
+  {
+   "block_id": "p002b003",
+   "detected": true,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 108,
+   "modality": "mandatory",
+   "page": 2,
+   "reason": "Mandatory modal cue",
+   "record_ids": [
+    "req_4ae67e64c1_013"
+   ],
+   "rects": [
+    [
+     64.0,
+     151.57,
+     518.63,
+     166.0
+    ],
+    [
+     64.0,
+     166.81,
+     127.03,
+     181.24
+    ]
+   ],
+   "section": "4 Interface and Environmental Requirements",
+   "span_id": "doc_4ae67e64c1:p02:p002b003:0024",
+   "start_char": 0,
+   "text": "The connector shall withstand no fewer than 500 mating cycles, unless replaced during scheduled maintenance."
+  },
+  {
+   "block_id": "p002b004",
+   "detected": true,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 53,
+   "modality": "mandatory",
+   "page": 2,
+   "reason": "Mandatory modal cue",
+   "record_ids": [
+    "req_4ae67e64c1_014"
+   ],
+   "rects": [
+    [
+     64.0,
+     195.39,
+     310.29,
+     209.82
+    ]
+   ],
+   "section": "4 Interface and Environmental Requirements",
+   "span_id": "doc_4ae67e64c1:p02:p002b004:0025",
+   "start_char": 0,
+   "text": "The radiator pressure shall not be less than 101 kPa."
+  },
+  {
+   "block_id": "p002b005",
+   "detected": true,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 51,
+   "modality": "mandatory",
+   "page": 2,
+   "reason": "Mandatory modal cue",
+   "record_ids": [
+    "req_4ae67e64c1_015"
+   ],
+   "rects": [
+    [
+     64.0,
+     224.3,
+     309.1,
+     238.73
+    ]
+   ],
+   "section": "4 Interface and Environmental Requirements",
+   "span_id": "doc_4ae67e64c1:p02:p002b005:0026",
+   "start_char": 0,
+   "text": "The heater power shall be TBD W during lunar night."
+  },
+  {
+   "block_id": "p002b006",
+   "detected": false,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 90,
+   "modality": "informational",
+   "page": 2,
+   "reason": "Note or rationale text",
+   "record_ids": [],
+   "rects": [
+    [
+     64.0,
+     253.21,
+     492.94,
+     267.64
+    ]
+   ],
+   "section": "4 Interface and Environmental Requirements",
+   "span_id": "doc_4ae67e64c1:p02:p002b006:0027",
+   "start_char": 0,
+   "text": "Note: Thermal margins shall be reviewed by the design authority before each test campaign."
+  },
+  {
+   "block_id": "p002b007",
+   "detected": false,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 67,
+   "modality": "informational",
+   "page": 2,
+   "reason": "Illustrative example",
+   "record_ids": [],
+   "rects": [
+    [
+     64.0,
+     282.12,
+     379.84,
+     296.55
+    ]
+   ],
+   "section": "4 Interface and Environmental Requirements",
+   "span_id": "doc_4ae67e64c1:p02:p002b007:0028",
+   "start_char": 0,
+   "text": "For example, a pack might reach 40 °C after two hours of operation."
+  },
+  {
+   "block_id": "p002b008",
+   "detected": false,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 65,
+   "modality": "permitted",
+   "page": 2,
+   "reason": "Permission, not a binding requirement",
+   "record_ids": [],
+   "rects": [
+    [
+     64.0,
+     311.03,
+     374.46,
+     325.46
+    ]
+   ],
+   "section": "4 Interface and Environmental Requirements",
+   "span_id": "doc_4ae67e64c1:p02:p002b008:0029",
+   "start_char": 0,
+   "text": "The maintenance team may replace individual modules in the field."
+  },
+  {
+   "block_id": "p002b009",
+   "detected": false,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 14,
+   "modality": "informational",
+   "page": 2,
+   "reason": "Section heading",
+   "record_ids": [],
+   "rects": [
+    [
+     64.0,
+     339.94,
+     142.5,
+     357.15
+    ]
+   ],
+   "section": "5 Verification",
+   "span_id": "doc_4ae67e64c1:p02:p002b009:0030",
+   "start_char": 0,
+   "text": "5 Verification"
+  },
+  {
+   "block_id": "p002b010",
+   "detected": false,
+   "document_id": "doc_4ae67e64c1",
+   "end_char": 105,
+   "modality": "informational",
+   "page": 2,
+   "reason": "No requirement cue",
+   "record_ids": [],
+   "rects": [
+    [
+     64.0,
+     375.69,
+     530.85,
+     390.12
+    ]
+   ],
+   "section": "5 Verification",
+   "span_id": "doc_4ae67e64c1:p02:p002b010:0031",
+   "start_char": 0,
+   "text": "All requirements in this document are verified by test or analysis as described in the verification plan."
+  }
+ ],
+ "records": [
+  {
+   "record": {
+    "action_or_state": "support operation",
+    "component": "battery subsystem",
+    "condition": "under nominal conditions",
+    "constraints": [
+     {
+      "condition": "under nominal conditions",
+      "end_char": 70,
+      "operator": ">=",
+      "parameter": "duration",
+      "start_char": 50,
+      "surface_text": "at least 120 minutes",
+      "tolerance": null,
+      "unit": "min",
+      "value": 120.0
+     }
+    ],
+    "document_id": "doc_4ae67e64c1",
+    "evidence": {
+     "block_id": "p001b006",
+     "end_char": 96,
+     "page": 1,
+     "quoted_text": "The battery subsystem shall support operation for at least 120 minutes under nominal conditions.",
+     "rects": [
+      [
+       64.0,
+       287.28,
+       513.96,
+       301.71
+      ]
+     ],
+     "section": "2 Performance Requirements",
+     "start_char": 0
+    },
+    "exception": null,
+    "is_requirement": true,
+    "method": "B0-rules@0.1.0",
+    "modality": "mandatory",
+    "negated": false,
+    "quality_flags": [],
+    "requirement_id": "req_4ae67e64c1_001",
+    "requirement_type": "performance",
+    "source_label": null,
+    "source_sha256": "4ae67e64c1d109e55ba97e4b34be4fa191e16a18f40cd3b107beefaca1dd1846",
+    "span_id": "doc_4ae67e64c1:p01:p001b006:0008",
+    "trace": [
+     "modal:shall",
+     "condition:trailing clause",
+     "operator:at least → >="
+    ]
+   },
+   "validation": {
+    "checks": [
+     {
+      "detail": "All fields have the expected types and allowed values.",
+      "id": "schema",
+      "label": "Schema",
+      "status": "pass"
+     },
+     {
+      "detail": "The quote is identical to source characters 0–96.",
+      "id": "span",
+      "label": "Exact source span",
+      "status": "pass"
+     },
+     {
+      "detail": "Every text field appears in the quoted source.",
+      "id": "grounding",
+      "label": "Fields worded as in source",
+      "status": "pass"
+     },
+     {
+      "detail": "Each value, unit and operator agrees with its quoted words.",
+      "id": "constraints",
+      "label": "Value, unit and operator",
+      "status": "pass"
+     },
+     {
+      "detail": "No ambiguity patterns were found.",
+      "id": "quality",
+      "label": "Expert attention",
+      "status": "pass"
+     }
+    ],
+    "overall": "pass",
+    "schema_status": "valid",
+    "source_alignment_status": "verified"
+   }
+  },
+  {
+   "record": {
+    "action_or_state": "battery-case temperature",
+    "component": "battery-case",
+    "condition": "During continuous discharge",
+    "constraints": [
+     {
+      "condition": "During continuous discharge",
+      "end_char": 190,
+      "operator": "<=",
+      "parameter": "temperature",
+      "start_char": 161,
+      "surface_text": "not exceed 60 degrees Celsius",
+      "tolerance": null,
+      "unit": "degC",
+      "value": 60.0
+     }
+    ],
+    "document_id": "doc_4ae67e64c1",
+    "evidence": {
+     "block_id": "p001b006",
+     "end_char": 191,
+     "page": 1,
+     "quoted_text": "During continuous discharge, the battery-case temperature shall not exceed 60 degrees Celsius.",
+     "rects": [
+      [
+       64.0,
+       302.52,
+       512.2,
+       316.95
+      ]
+     ],
+     "section": "2 Performance Requirements",
+     "start_char": 97
+    },
+    "exception": null,
+    "is_requirement": true,
+    "method": "B0-rules@0.1.0",
+    "modality": "mandatory",
+    "negated": true,
+    "quality_flags": [],
+    "requirement_id": "req_4ae67e64c1_002",
+    "requirement_type": "performance",
+    "source_label": null,
+    "source_sha256": "4ae67e64c1d109e55ba97e4b34be4fa191e16a18f40cd3b107beefaca1dd1846",
+    "span_id": "doc_4ae67e64c1:p01:p001b006:0009",
+    "trace": [
+     "modal:shall not",
+     "condition:leading clause",
+     "polarity:not + exceed → <="
+    ]
+   },
+   "validation": {
+    "checks": [
+     {
+      "detail": "All fields have the expected types and allowed values.",
+      "id": "schema",
+      "label": "Schema",
+      "status": "pass"
+     },
+     {
+      "detail": "The quote is identical to source characters 97–191.",
+      "id": "span",
+      "label": "Exact source span",
+      "status": "pass"
+     },
+     {
+      "detail": "Every text field appears in the quoted source.",
+      "id": "grounding",
+      "label": "Fields worded as in source",
+      "status": "pass"
+     },
+     {
+      "detail": "Each value, unit and operator agrees with its quoted words.",
+      "id": "constraints",
+      "label": "Value, unit and operator",
+      "status": "pass"
+     },
+     {
+      "detail": "No ambiguity patterns were found.",
+      "id": "quality",
+      "label": "Expert attention",
+      "status": "pass"
+     }
+    ],
+    "overall": "pass",
+    "schema_status": "valid",
+    "source_alignment_status": "verified"
+   }
+  },
+  {
+   "record": {
+    "action_or_state": "total mass",
+    "component": "battery pack",
+    "condition": null,
+    "constraints": [
+     {
+      "condition": null,
+      "end_char": 64,
+      "operator": "<=",
+      "parameter": "mass",
+      "start_char": 44,
+      "surface_text": "no more than 18.5 kg",
+      "tolerance": null,
+      "unit": "kg",
+      "value": 18.5
+     }
+    ],
+    "document_id": "doc_4ae67e64c1",
+    "evidence": {
+     "block_id": "p001b007",
+     "end_char": 65,
+     "page": 1,
+     "quoted_text": "The total mass of the battery pack shall be no more than 18.5 kg.",
+     "rects": [
+      [
+       64.0,
+       331.1,
+       366.33,
+       345.53
+      ]
+     ],
+     "section": "2 Performance Requirements",
+     "start_char": 0
+    },
+    "exception": null,
+    "is_requirement": true,
+    "method": "B0-rules@0.1.0",
+    "modality": "mandatory",
+    "negated": false,
+    "quality_flags": [],
+    "requirement_id": "req_4ae67e64c1_003",
+    "requirement_type": "performance",
+    "source_label": null,
+    "source_sha256": "4ae67e64c1d109e55ba97e4b34be4fa191e16a18f40cd3b107beefaca1dd1846",
+    "span_id": "doc_4ae67e64c1:p01:p001b007:0010",
+    "trace": [
+     "modal:shall",
+     "polarity:no + more than → <="
+    ]
+   },
+   "validation": {
+    "checks": [
+     {
+      "detail": "All fields have the expected types and allowed values.",
+      "id": "schema",
+      "label": "Schema",
+      "status": "pass"
+     },
+     {
+      "detail": "The quote is identical to source characters 0–65.",
+      "id": "span",
+      "label": "Exact source span",
+      "status": "pass"
+     },
+     {
+      "detail": "Every text field appears in the quoted source.",
+      "id": "grounding",
+      "label": "Fields worded as in source",
+      "status": "pass"
+     },
+     {
+      "detail": "Each value, unit and operator agrees with its quoted words.",
+      "id": "constraints",
+      "label": "Value, unit and operator",
+      "status": "pass"
+     },
+     {
+      "detail": "No ambiguity patterns were found.",
+      "id": "quality",
+      "label": "Expert attention",
+      "status": "pass"
+     }
+    ],
+    "overall": "pass",
+    "schema_status": "valid",
+    "source_alignment_status": "verified"
+   }
+  },
+  {
+   "record": {
+    "action_or_state": "bus voltage",
+    "component": "bus",
+    "condition": null,
+    "constraints": [
+     {
+      "condition": null,
+      "end_char": 35,
+      "operator": "=",
+      "parameter": "voltage",
+      "start_char": 25,
+      "surface_text": "28 V ± 2 V",
+      "tolerance": 2.0,
+      "unit": "V",
+      "value": 28.0
+     }
+    ],
+    "document_id": "doc_4ae67e64c1",
+    "evidence": {
+     "block_id": "p001b008",
+     "end_char": 36,
+     "page": 1,
+     "quoted_text": "The bus voltage shall be 28 V ± 2 V.",
+     "rects": [
+      [
+       64.0,
+       360.01,
+       232.98,
+       374.44
+      ]
+     ],
+     "section": "2 Performance Requirements",
+     "start_char": 0
+    },
+    "exception": null,
+    "is_requirement": true,
+    "method": "B0-rules@0.1.0",
+    "modality": "mandatory",
+    "negated": false,
+    "quality_flags": [],
+    "requirement_id": "req_4ae67e64c1_004",
+    "requirement_type": "interface",
+    "source_label": null,
+    "source_sha256": "4ae67e64c1d109e55ba97e4b34be4fa191e16a18f40cd3b107beefaca1dd1846",
+    "span_id": "doc_4ae67e64c1:p01:p001b008:0011",
+    "trace": [
+     "modal:shall",
+     "constraint:tolerance ±"
+    ]
+   },
+   "validation": {
+    "checks": [
+     {
+      "detail": "All fields have the expected types and allowed values.",
+      "id": "schema",
+      "label": "Schema",
+      "status": "pass"
+     },
+     {
+      "detail": "The quote is identical to source characters 0–36.",
+      "id": "span",
+      "label": "Exact source span",
+      "status": "pass"
+     },
+     {
+      "detail": "Every text field appears in the quoted source.",
+      "id": "grounding",
+      "label": "Fields worded as in source",
+      "status": "pass"
+     },
+     {
+      "detail": "Each value, unit and operator agrees with its quoted words.",
+      "id": "constraints",
+      "label": "Value, unit and operator",
+      "status": "pass"
+     },
+     {
+      "detail": "No ambiguity patterns were found.",
+      "id": "quality",
+      "label": "Expert attention",
+      "status": "pass"
+     }
+    ],
+    "overall": "pass",
+    "schema_status": "valid",
+    "source_alignment_status": "verified"
+   }
+  },
+  {
+   "record": {
+    "action_or_state": "operate",
+    "component": "charger",
+    "condition": null,
+    "constraints": [
+     {
+      "condition": null,
+      "end_char": 50,
+      "operator": ">=",
+      "parameter": "temperature",
+      "start_char": 26,
+      "surface_text": "between -20 °C and 45 °C",
+      "tolerance": null,
+      "unit": "degC",
+      "value": -20.0
+     },
+     {
+      "condition": null,
+      "end_char": 50,
+      "operator": "<=",
+      "parameter": "temperature",
+      "start_char": 26,
+      "surface_text": "between -20 °C and 45 °C",
+      "tolerance": null,
+      "unit": "degC",
+      "value": 45.0
+     }
+    ],
+    "document_id": "doc_4ae67e64c1",
+    "evidence": {
+     "block_id": "p001b009",
+     "end_char": 50,
+     "page": 1,
+     "quoted_text": "The charger shall operate between -20 °C and 45 °C",
+     "rects": [
+      [
+       64.0,
+       388.92,
+       308.77,
+       403.35
+      ]
+     ],
+     "section": "2 Performance Requirements",
+     "start_char": 0
+    },
+    "exception": null,
+    "is_requirement": true,
+    "method": "B0-rules@0.1.0",
+    "modality": "mandatory",
+    "negated": false,
+    "quality_flags": [],
+    "requirement_id": "req_4ae67e64c1_005",
+    "requirement_type": "performance",
+    "source_label": null,
+    "source_sha256": "4ae67e64c1d109e55ba97e4b34be4fa191e16a18f40cd3b107beefaca1dd1846",
+    "span_id": "doc_4ae67e64c1:p01:p001b009:0012",
+    "trace": [
+     "modal:shall",
+     "constraint:between → two bounds"
+    ]
+   },
+   "validation": {
+    "checks": [
+     {
+      "detail": "All fields have the expected types and allowed values.",
+      "id": "schema",
+      "label": "Schema",
+      "status": "pass"
+     },
+     {
+      "detail": "The quote is identical to source characters 0–50.",
+      "id": "span",
+      "label": "Exact source span",
+      "status": "pass"
+     },
+     {
+      "detail": "Every text field appears in the quoted source.",
+      "id": "grounding",
+      "label": "Fields worded as in source",
+      "status": "pass"
+     },
+     {
+      "detail": "Each value, unit and operator agrees with its quoted words.",
+      "id": "constraints",
+      "label": "Value, unit and operator",
+      "status": "pass"
+     },
+     {
+      "detail": "No ambiguity patterns were found.",
+      "id": "quality",
+      "label": "Expert attention",
+      "status": "pass"
+     }
+    ],
+    "overall": "pass",
+    "schema_status": "valid",
+    "source_alignment_status": "verified"
+   }
+  },
+  {
+   "record": {
+    "action_or_state": "disconnect the load",
+    "component": "discharge circuit",
+    "condition": "after an overcurrent event",
+    "constraints": [
+     {
+      "condition": "after an overcurrent event",
+      "end_char": 116,
+      "operator": "<=",
+      "parameter": "duration",
+      "start_char": 104,
+      "surface_text": "within 50 ms",
+      "tolerance": null,
+      "unit": "ms",
+      "value": 50.0
+     }
+    ],
+    "document_id": "doc_4ae67e64c1",
+    "evidence": {
+     "block_id": "p001b009",
+     "end_char": 144,
+     "page": 1,
+     "quoted_text": "the discharge circuit shall disconnect the load within 50 ms after an overcurrent event.",
+     "rects": [
+      [
+       335.04,
+       388.92,
+       523.53,
+       403.35
+      ],
+      [
+       64.0,
+       404.16,
+       271.18,
+       418.59
+      ]
+     ],
+     "section": "2 Performance Requirements",
+     "start_char": 56
+    },
+    "exception": null,
+    "is_requirement": true,
+    "method": "B0-rules@0.1.0",
+    "modality": "mandatory",
+    "negated": false,
+    "quality_flags": [],
+    "requirement_id": "req_4ae67e64c1_006",
+    "requirement_type": "performance",
+    "source_label": null,
+    "source_sha256": "4ae67e64c1d109e55ba97e4b34be4fa191e16a18f40cd3b107beefaca1dd1846",
+    "span_id": "doc_4ae67e64c1:p01:p001b009:0012",
+    "trace": [
+     "modal:shall",
+     "condition:trailing clause",
+     "operator:within → <="
+    ]
+   },
+   "validation": {
+    "checks": [
+     {
+      "detail": "All fields have the expected types and allowed values.",
+      "id": "schema",
+      "label": "Schema",
+      "status": "pass"
+     },
+     {
+      "detail": "The quote is identical to source characters 56–144.",
+      "id": "span",
+      "label": "Exact source span",
+      "status": "pass"
+     },
+     {
+      "detail": "Every text field appears in the quoted source.",
+      "id": "grounding",
+      "label": "Fields worded as in source",
+      "status": "pass"
+     },
+     {
+      "detail": "Each value, unit and operator agrees with its quoted words.",
+      "id": "constraints",
+      "label": "Value, unit and operator",
+      "status": "pass"
+     },
+     {
+      "detail": "No ambiguity patterns were found.",
+      "id": "quality",
+      "label": "Expert attention",
+      "status": "pass"
+     }
+    ],
+    "overall": "pass",
+    "schema_status": "valid",
+    "source_alignment_status": "verified"
+   }
+  },
+  {
+   "record": {
+    "action_or_state": "allowable load",
+    "component": null,
+    "condition": null,
+    "constraints": [
+     {
+      "condition": null,
+      "end_char": 29,
+      "operator": "<=",
+      "parameter": "force",
+      "start_char": 0,
+      "surface_text": "Maximum allowable load: 150 N",
+      "tolerance": null,
+      "unit": "N",
+      "value": 150.0
+     }
+    ],
+    "document_id": "doc_4ae67e64c1",
+    "evidence": {
+     "block_id": "p001b011",
+     "end_char": 29,
+     "page": 1,
+     "quoted_text": "Maximum allowable load: 150 N",
+     "rects": [
+      [
+       64.0,
+       461.65,
+       212.8,
+       476.08
+      ]
+     ],
+     "section": "2 Performance Requirements",
+     "start_char": 0
+    },
+    "exception": null,
+    "is_requirement": true,
+    "method": "B0-rules@0.1.0",
+    "modality": "mandatory",
+    "negated": false,
+    "quality_flags": [
+     "implicit_requirement"
+    ],
+    "requirement_id": "req_4ae67e64c1_007",
+    "requirement_type": "performance",
+    "source_label": null,
+    "source_sha256": "4ae67e64c1d109e55ba97e4b34be4fa191e16a18f40cd3b107beefaca1dd1846",
+    "span_id": "doc_4ae67e64c1:p01:p001b011:0014",
+    "trace": [
+     "implicit:maximum … : value",
+     "operator:maximum→<="
+    ]
+   },
+   "validation": {
+    "checks": [
+     {
+      "detail": "All fields have the expected types and allowed values.",
+      "id": "schema",
+      "label": "Schema",
+      "status": "pass"
+     },
+     {
+      "detail": "The quote is identical to source characters 0–29.",
+      "id": "span",
+      "label": "Exact source span",
+      "status": "pass"
+     },
+     {
+      "detail": "Every text field appears in the quoted source.",
+      "id": "grounding",
+      "label": "Fields worded as in source",
+      "status": "pass"
+     },
+     {
+      "detail": "Each value, unit and operator agrees with its quoted words.",
+      "id": "constraints",
+      "label": "Value, unit and operator",
+      "status": "pass"
+     },
+     {
+      "detail": "No modal verb, inferred from a limit pattern.",
+      "id": "quality",
+      "label": "Expert attention",
+      "status": "warn"
+     }
+    ],
+    "overall": "warn",
+    "schema_status": "valid",
+    "source_alignment_status": "verified"
+   }
+  },
+  {
+   "record": {
+    "action_or_state": "permit charging",
+    "component": "battery management unit",
+    "condition": "if any cell temperature is below 0 °C",
+    "constraints": [],
+    "document_id": "doc_4ae67e64c1",
+    "evidence": {
+     "block_id": "p001b013",
+     "end_char": 92,
+     "page": 1,
+     "quoted_text": "The battery management unit shall not permit charging if any cell temperature is below 0 °C.",
+     "rects": [
+      [
+       64.0,
+       526.31,
+       491.88,
+       540.74
+      ]
+     ],
+     "section": "3 Safety Requirements",
+     "start_char": 0
+    },
+    "exception": null,
+    "is_requirement": true,
+    "method": "B0-rules@0.1.0",
+    "modality": "mandatory",
+    "negated": true,
+    "quality_flags": [],
+    "requirement_id": "req_4ae67e64c1_008",
+    "requirement_type": "functional",
+    "source_label": null,
+    "source_sha256": "4ae67e64c1d109e55ba97e4b34be4fa191e16a18f40cd3b107beefaca1dd1846",
+    "span_id": "doc_4ae67e64c1:p01:p001b013:0016",
+    "trace": [
+     "modal:shall not",
+     "condition:trailing clause"
+    ]
+   },
+   "validation": {
+    "checks": [
+     {
+      "detail": "All fields have the expected types and allowed values.",
+      "id": "schema",
+      "label": "Schema",
+      "status": "pass"
+     },
+     {
+      "detail": "The quote is identical to source characters 0–92.",
+      "id": "span",
+      "label": "Exact source span",
+      "status": "pass"
+     },
+     {
+      "detail": "Every text field appears in the quoted source.",
+      "id": "grounding",
+      "label": "Fields worded as in source",
+      "status": "pass"
+     },
+     {
+      "detail": "This record states no numeric limit.",
+      "id": "constraints",
+      "label": "Value, unit and operator",
+      "status": "pass"
+     },
+     {
+      "detail": "No ambiguity patterns were found.",
+      "id": "quality",
+      "label": "Expert attention",
+      "status": "pass"
+     }
+    ],
+    "overall": "pass",
+    "schema_status": "valid",
+    "source_alignment_status": "verified"
+   }
+  },
+  {
+   "record": {
+    "action_or_state": "provide adequate protection against electrolyte leakage",
+    "component": "enclosure",
+    "condition": null,
+    "constraints": [],
+    "document_id": "doc_4ae67e64c1",
+    "evidence": {
+     "block_id": "p001b014",
+     "end_char": 76,
+     "page": 1,
+     "quoted_text": "The enclosure shall provide adequate protection against electrolyte leakage.",
+     "rects": [
+      [
+       64.0,
+       555.22,
+       418.26,
+       569.65
+      ]
+     ],
+     "section": "3 Safety Requirements",
+     "start_char": 0
+    },
+    "exception": null,
+    "is_requirement": true,
+    "method": "B0-rules@0.1.0",
+    "modality": "mandatory",
+    "negated": false,
+    "quality_flags": [
+     "vague_term"
+    ],
+    "requirement_id": "req_4ae67e64c1_009",
+    "requirement_type": "functional",
+    "source_label": null,
+    "source_sha256": "4ae67e64c1d109e55ba97e4b34be4fa191e16a18f40cd3b107beefaca1dd1846",
+    "span_id": "doc_4ae67e64c1:p01:p001b014:0017",
+    "trace": [
+     "modal:shall"
+    ]
+   },
+   "validation": {
+    "checks": [
+     {
+      "detail": "All fields have the expected types and allowed values.",
+      "id": "schema",
+      "label": "Schema",
+      "status": "pass"
+     },
+     {
+      "detail": "The quote is identical to source characters 0–76.",
+      "id": "span",
+      "label": "Exact source span",
+      "status": "pass"
+     },
+     {
+      "detail": "Every text field appears in the quoted source.",
+      "id": "grounding",
+      "label": "Fields worded as in source",
+      "status": "pass"
+     },
+     {
+      "detail": "This record states no numeric limit.",
+      "id": "constraints",
+      "label": "Value, unit and operator",
+      "status": "pass"
+     },
+     {
+      "detail": "Wording is vague.",
+      "id": "quality",
+      "label": "Expert attention",
+      "status": "warn"
+     }
+    ],
+    "overall": "warn",
+    "schema_status": "valid",
+    "source_alignment_status": "verified"
+   }
+  },
+  {
+   "record": {
+    "action_or_state": "open the main contactor",
+    "component": "emergency disconnect",
+    "condition": null,
+    "constraints": [
+     {
+      "condition": null,
+      "end_char": 39,
+      "operator": "<=",
+      "parameter": "duration",
+      "start_char": 27,
+      "surface_text": "within 20 ms",
+      "tolerance": null,
+      "unit": "ms",
+      "value": 20.0
+     }
+    ],
+    "document_id": "doc_4ae67e64c1",
+    "evidence": {
+     "block_id": "p001b016",
+     "end_char": 40,
+     "page": 1,
+     "quoted_text": "a) open the main contactor within 20 ms;",
+     "rects": [
+      [
+       82.0,
+       613.04,
+       271.08,
+       627.47
+      ]
+     ],
+     "section": "3 Safety Requirements",
+     "start_char": 0
+    },
+    "exception": null,
+    "is_requirement": true,
+    "method": "B0-rules@0.1.0",
+    "modality": "mandatory",
+    "negated": false,
+    "quality_flags": [
+     "inherited_list_stem"
+    ],
+    "requirement_id": "req_4ae67e64c1_010",
+    "requirement_type": "performance",
+    "source_label": null,
+    "source_sha256": "4ae67e64c1d109e55ba97e4b34be4fa191e16a18f40cd3b107beefaca1dd1846",
+    "span_id": "doc_4ae67e64c1:p01:p001b016:0019",
+    "trace": [
+     "modal:inherited from list stem",
+     "operator:within → <="
+    ]
+   },
+   "validation": {
+    "checks": [
+     {
+      "detail": "All fields have the expected types and allowed values.",
+      "id": "schema",
+      "label": "Schema",
+      "status": "pass"
+     },
+     {
+      "detail": "The quote is identical to source characters 0–40.",
+      "id": "span",
+      "label": "Exact source span",
+      "status": "pass"
+     },
+     {
+      "detail": "Every text field appears in the quoted source.",
+      "id": "grounding",
+      "label": "Fields worded as in source",
+      "status": "pass"
+     },
+     {
+      "detail": "Each value, unit and operator agrees with its quoted words.",
+      "id": "constraints",
+      "label": "Value, unit and operator",
+      "status": "pass"
+     },
+     {
+      "detail": "Subject inherited from a list stem.",
+      "id": "quality",
+      "label": "Expert attention",
+      "status": "warn"
+     }
+    ],
+    "overall": "warn",
+    "schema_status": "valid",
+    "source_alignment_status": "verified"
+   }
+  },
+  {
+   "record": {
+    "action_or_state": "remain open until a manual reset is performed",
+    "component": "emergency disconnect",
+    "condition": null,
+    "constraints": [],
+    "document_id": "doc_4ae67e64c1",
+    "evidence": {
+     "block_id": "p001b017",
+     "end_char": 49,
+     "page": 1,
+     "quoted_text": "b) remain open until a manual reset is performed.",
+     "rects": [
+      [
+       82.0,
+       637.95,
+       311.34,
+       652.38
+      ]
+     ],
+     "section": "3 Safety Requirements",
+     "start_char": 0
+    },
+    "exception": null,
+    "is_requirement": true,
+    "method": "B0-rules@0.1.0",
+    "modality": "mandatory",
+    "negated": false,
+    "quality_flags": [
+     "inherited_list_stem"
+    ],
+    "requirement_id": "req_4ae67e64c1_011",
+    "requirement_type": "functional",
+    "source_label": null,
+    "source_sha256": "4ae67e64c1d109e55ba97e4b34be4fa191e16a18f40cd3b107beefaca1dd1846",
+    "span_id": "doc_4ae67e64c1:p01:p001b017:0020",
+    "trace": [
+     "modal:inherited from list stem"
+    ]
+   },
+   "validation": {
+    "checks": [
+     {
+      "detail": "All fields have the expected types and allowed values.",
+      "id": "schema",
+      "label": "Schema",
+      "status": "pass"
+     },
+     {
+      "detail": "The quote is identical to source characters 0–49.",
+      "id": "span",
+      "label": "Exact source span",
+      "status": "pass"
+     },
+     {
+      "detail": "Every text field appears in the quoted source.",
+      "id": "grounding",
+      "label": "Fields worded as in source",
+      "status": "pass"
+     },
+     {
+      "detail": "This record states no numeric limit.",
+      "id": "constraints",
+      "label": "Value, unit and operator",
+      "status": "pass"
+     },
+     {
+      "detail": "Subject inherited from a list stem.",
+      "id": "quality",
+      "label": "Expert attention",
+      "status": "warn"
+     }
+    ],
+    "overall": "warn",
+    "schema_status": "valid",
+    "source_alignment_status": "verified"
+   }
+  },
+  {
+   "record": {
+    "action_or_state": "report state of charge at a rate",
+    "component": "telemetry interface",
+    "condition": null,
+    "constraints": [
+     {
+      "condition": null,
+      "end_char": 79,
+      "operator": ">=",
+      "parameter": "frequency",
+      "start_char": 66,
+      "surface_text": "at least 1 Hz",
+      "tolerance": null,
+      "unit": "Hz",
+      "value": 1.0
+     }
+    ],
+    "document_id": "doc_4ae67e64c1",
+    "evidence": {
+     "block_id": "p002b002",
+     "end_char": 80,
+     "page": 2,
+     "quoted_text": "The telemetry interface shall report state of charge at a rate of at least 1 Hz.",
+     "rects": [
+      [
+       64.0,
+       107.75,
+       415.92,
+       122.18
+      ]
+     ],
+     "section": "4 Interface and Environmental Requirements",
+     "start_char": 0
+    },
+    "exception": null,
+    "is_requirement": true,
+    "method": "B0-rules@0.1.0",
+    "modality": "mandatory",
+    "negated": false,
+    "quality_flags": [],
+    "requirement_id": "req_4ae67e64c1_012",
+    "requirement_type": "interface",
+    "source_label": null,
+    "source_sha256": "4ae67e64c1d109e55ba97e4b34be4fa191e16a18f40cd3b107beefaca1dd1846",
+    "span_id": "doc_4ae67e64c1:p02:p002b002:0022",
+    "trace": [
+     "modal:shall",
+     "operator:at least → >="
+    ]
+   },
+   "validation": {
+    "checks": [
+     {
+      "detail": "All fields have the expected types and allowed values.",
+      "id": "schema",
+      "label": "Schema",
+      "status": "pass"
+     },
+     {
+      "detail": "The quote is identical to source characters 0–80.",
+      "id": "span",
+      "label": "Exact source span",
+      "status": "pass"
+     },
+     {
+      "detail": "Every text field appears in the quoted source.",
+      "id": "grounding",
+      "label": "Fields worded as in source",
+      "status": "pass"
+     },
+     {
+      "detail": "Each value, unit and operator agrees with its quoted words.",
+      "id": "constraints",
+      "label": "Value, unit and operator",
+      "status": "pass"
+     },
+     {
+      "detail": "No ambiguity patterns were found.",
+      "id": "quality",
+      "label": "Expert attention",
+      "status": "pass"
+     }
+    ],
+    "overall": "pass",
+    "schema_status": "valid",
+    "source_alignment_status": "verified"
+   }
+  },
+  {
+   "record": {
+    "action_or_state": "withstand",
+    "component": "connector",
+    "condition": null,
+    "constraints": [
+     {
+      "condition": null,
+      "end_char": 47,
+      "operator": ">=",
+      "parameter": null,
+      "start_char": 30,
+      "surface_text": "no fewer than 500",
+      "tolerance": null,
+      "unit": null,
+      "value": 500.0
+     }
+    ],
+    "document_id": "doc_4ae67e64c1",
+    "evidence": {
+     "block_id": "p002b003",
+     "end_char": 108,
+     "page": 2,
+     "quoted_text": "The connector shall withstand no fewer than 500 mating cycles, unless replaced during scheduled maintenance.",
+     "rects": [
+      [
+       64.0,
+       151.57,
+       518.63,
+       166.0
+      ],
+      [
+       64.0,
+       166.81,
+       127.03,
+       181.24
+      ]
+     ],
+     "section": "4 Interface and Environmental Requirements",
+     "start_char": 0
+    },
+    "exception": "unless replaced during scheduled maintenance",
+    "is_requirement": true,
+    "method": "B0-rules@0.1.0",
+    "modality": "mandatory",
+    "negated": false,
+    "quality_flags": [
+     "undefined_unit"
+    ],
+    "requirement_id": "req_4ae67e64c1_013",
+    "requirement_type": "interface",
+    "source_label": null,
+    "source_sha256": "4ae67e64c1d109e55ba97e4b34be4fa191e16a18f40cd3b107beefaca1dd1846",
+    "span_id": "doc_4ae67e64c1:p02:p002b003:0024",
+    "trace": [
+     "modal:shall",
+     "exception:unless/except clause",
+     "polarity:no + fewer than → >="
+    ]
+   },
+   "validation": {
+    "checks": [
+     {
+      "detail": "All fields have the expected types and allowed values.",
+      "id": "schema",
+      "label": "Schema",
+      "status": "pass"
+     },
+     {
+      "detail": "The quote is identical to source characters 0–108.",
+      "id": "span",
+      "label": "Exact source span",
+      "status": "pass"
+     },
+     {
+      "detail": "Every text field appears in the quoted source.",
+      "id": "grounding",
+      "label": "Fields worded as in source",
+      "status": "pass"
+     },
+     {
+      "detail": "Each value, unit and operator agrees with its quoted words.",
+      "id": "constraints",
+      "label": "Value, unit and operator",
+      "status": "pass"
+     },
+     {
+      "detail": "Number has no recognized unit.",
+      "id": "quality",
+      "label": "Expert attention",
+      "status": "warn"
+     }
+    ],
+    "overall": "warn",
+    "schema_status": "valid",
+    "source_alignment_status": "verified"
+   }
+  },
+  {
+   "record": {
+    "action_or_state": "radiator pressure",
+    "component": "radiator",
+    "condition": null,
+    "constraints": [
+     {
+      "condition": null,
+      "end_char": 52,
+      "operator": ">=",
+      "parameter": "pressure",
+      "start_char": 28,
+      "surface_text": "not be less than 101 kPa",
+      "tolerance": null,
+      "unit": "kPa",
+      "value": 101.0
+     }
+    ],
+    "document_id": "doc_4ae67e64c1",
+    "evidence": {
+     "block_id": "p002b004",
+     "end_char": 53,
+     "page": 2,
+     "quoted_text": "The radiator pressure shall not be less than 101 kPa.",
+     "rects": [
+      [
+       64.0,
+       195.39,
+       310.29,
+       209.82
+      ]
+     ],
+     "section": "4 Interface and Environmental Requirements",
+     "start_char": 0
+    },
+    "exception": null,
+    "is_requirement": true,
+    "method": "B0-rules@0.1.0",
+    "modality": "mandatory",
+    "negated": true,
+    "quality_flags": [],
+    "requirement_id": "req_4ae67e64c1_014",
+    "requirement_type": "performance",
+    "source_label": null,
+    "source_sha256": "4ae67e64c1d109e55ba97e4b34be4fa191e16a18f40cd3b107beefaca1dd1846",
+    "span_id": "doc_4ae67e64c1:p02:p002b004:0025",
+    "trace": [
+     "modal:shall not",
+     "polarity:not + less than → >="
+    ]
+   },
+   "validation": {
+    "checks": [
+     {
+      "detail": "All fields have the expected types and allowed values.",
+      "id": "schema",
+      "label": "Schema",
+      "status": "pass"
+     },
+     {
+      "detail": "The quote is identical to source characters 0–53.",
+      "id": "span",
+      "label": "Exact source span",
+      "status": "pass"
+     },
+     {
+      "detail": "Every text field appears in the quoted source.",
+      "id": "grounding",
+      "label": "Fields worded as in source",
+      "status": "pass"
+     },
+     {
+      "detail": "Each value, unit and operator agrees with its quoted words.",
+      "id": "constraints",
+      "label": "Value, unit and operator",
+      "status": "pass"
+     },
+     {
+      "detail": "No ambiguity patterns were found.",
+      "id": "quality",
+      "label": "Expert attention",
+      "status": "pass"
+     }
+    ],
+    "overall": "pass",
+    "schema_status": "valid",
+    "source_alignment_status": "verified"
+   }
+  },
+  {
+   "record": {
+    "action_or_state": "heater power",
+    "component": "heater",
+    "condition": "during lunar night",
+    "constraints": [],
+    "document_id": "doc_4ae67e64c1",
+    "evidence": {
+     "block_id": "p002b005",
+     "end_char": 51,
+     "page": 2,
+     "quoted_text": "The heater power shall be TBD W during lunar night.",
+     "rects": [
+      [
+       64.0,
+       224.3,
+       309.1,
+       238.73
+      ]
+     ],
+     "section": "4 Interface and Environmental Requirements",
+     "start_char": 0
+    },
+    "exception": null,
+    "is_requirement": true,
+    "method": "B0-rules@0.1.0",
+    "modality": "mandatory",
+    "negated": false,
+    "quality_flags": [
+     "tbd_value"
+    ],
+    "requirement_id": "req_4ae67e64c1_015",
+    "requirement_type": "functional",
+    "source_label": null,
+    "source_sha256": "4ae67e64c1d109e55ba97e4b34be4fa191e16a18f40cd3b107beefaca1dd1846",
+    "span_id": "doc_4ae67e64c1:p02:p002b005:0026",
+    "trace": [
+     "modal:shall",
+     "condition:trailing clause"
+    ]
+   },
+   "validation": {
+    "checks": [
+     {
+      "detail": "All fields have the expected types and allowed values.",
+      "id": "schema",
+      "label": "Schema",
+      "status": "pass"
+     },
+     {
+      "detail": "The quote is identical to source characters 0–51.",
+      "id": "span",
+      "label": "Exact source span",
+      "status": "pass"
+     },
+     {
+      "detail": "Every text field appears in the quoted source.",
+      "id": "grounding",
+      "label": "Fields worded as in source",
+      "status": "pass"
+     },
+     {
+      "detail": "This record states no numeric limit.",
+      "id": "constraints",
+      "label": "Value, unit and operator",
+      "status": "pass"
+     },
+     {
+      "detail": "The source leaves a value open (“TBD”). An expert must resolve it; it is not filled in.",
+      "id": "unresolved",
+      "label": "Value stated in the source",
+      "status": "fail"
+     },
+     {
+      "detail": "Source leaves a value open (TBD, TBR, TBC, to be determined, or a placeholder).",
+      "id": "quality",
+      "label": "Expert attention",
+      "status": "warn"
+     }
+    ],
+    "overall": "abstain",
+    "schema_status": "valid",
+    "source_alignment_status": "verified"
+   }
+  }
+ ],
+ "sha256": "4ae67e64c1d109e55ba97e4b34be4fa191e16a18f40cd3b107beefaca1dd1846",
+ "warnings": []
+}

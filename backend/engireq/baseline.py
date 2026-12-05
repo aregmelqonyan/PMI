@@ -3,6 +3,7 @@
 Every decision adds a readable entry to the record's ``trace``, so a reviewer can see which rule fired.
 All offsets are absolute character positions in the block's immutable text.
 """
+
 from __future__ import annotations
 
 import re
@@ -12,13 +13,39 @@ from typing import Optional
 from . import BASELINE_VERSION
 from .parse import Block, is_list_item, list_marker_end
 from .schema import Constraint, Evidence, Passage, Requirement
-from .units import NUMBER, UNIT, canonical_unit, dimension, parse_number
+from .units import NUMBER, UNIT, UNRESOLVED_RE, canonical_unit, dimension, parse_number
 
 # --- segmentation -----------------------------------------------------------------------------
 
 _ABBREVIATIONS = {
-    "e.g", "i.e", "etc", "fig", "figs", "no", "nos", "vs", "approx", "max", "min", "ref", "refs",
-    "sec", "eq", "eqs", "al", "std", "vol", "dr", "mr", "ms", "cf", "para", "rev", "ver", "incl", "nom",
+    "e.g",
+    "i.e",
+    "etc",
+    "fig",
+    "figs",
+    "no",
+    "nos",
+    "vs",
+    "approx",
+    "max",
+    "min",
+    "ref",
+    "refs",
+    "sec",
+    "eq",
+    "eqs",
+    "al",
+    "std",
+    "vol",
+    "dr",
+    "mr",
+    "ms",
+    "cf",
+    "para",
+    "rev",
+    "ver",
+    "incl",
+    "nom",
 }
 _SENTENCE_END = re.compile(r"[.!?]\]?(?=\s+[\"“(\[]?[A-Z0-9])")
 _INLINE_LABEL = re.compile(r"\[[A-Z]{1,6}\d*[ -]\d{2,}[^\]]{0,12}\]")
@@ -38,7 +65,8 @@ class Segment:
 
     @property
     def text(self) -> str:
-        return self.block.text[self.start:self.end]
+        """The segment's text, sliced from its block."""
+        return self.block.text[self.start : self.end]
 
 
 def _trim(text: str, start: int, end: int, punctuation: str = "") -> tuple[int, int]:
@@ -51,11 +79,12 @@ def _trim(text: str, start: int, end: int, punctuation: str = "") -> tuple[int, 
 
 
 def segment_block(block: Block) -> list[Segment]:
+    """Split a block into sentence and list-item segments, without changing its text."""
     text = block.text
     # List markers at the start of a line begin a new passage.
     cuts = {0, len(text)}
     for line_start in block.line_starts[1:]:
-        if is_list_item(text[line_start:line_start + 12]) or _LINE_HEADING.match(text, line_start):
+        if is_list_item(text[line_start : line_start + 12]) or _LINE_HEADING.match(text, line_start):
             cuts.add(line_start)
     # Standards often place a requirement ID such as [V2 8057] mid-block, right after a heading.
     for match in _INLINE_LABEL.finditer(text):
@@ -68,7 +97,7 @@ def segment_block(block: Block) -> list[Segment]:
         cuts.add(match.end())
     ordered = sorted(cuts)
     segments = []
-    for start, end in zip(ordered, ordered[1:]):
+    for start, end in zip(ordered, ordered[1:], strict=False):
         s, e = _trim(text, start, end)
         if e > s:
             segments.append(Segment(block, s, e))
@@ -89,15 +118,13 @@ _MODAL_MENTION = re.compile(
     re.I,
 )
 _IMPLICIT = re.compile(
-    rf"^\s*(?:the\s+)?(?P<kw>maximum|minimum|max\.?|min\.?)\s+(?P<name>[^:=]{{1,60}}?)\s*[:=]\s*"
-    rf"(?P<num>{NUMBER})\s*(?P<unit>{UNIT})",
+    rf"^\s*(?:the\s+)?(?P<kw>maximum|minimum|max\.?|min\.?)\s+(?P<name>[^:=]{{1,60}}?)\s*[:=]\s*" rf"(?P<num>{NUMBER})\s*(?P<unit>{UNIT})",
     re.I,
 )
 _QUOTED = re.compile(r"[\"“][^\"”]*[\"”]")
 
 _LEADING_CONDITION = re.compile(
-    r"^\s*(?:during|when|whenever|while|if|under|in\s+the\s+event|upon|after|before|prior\s+to|following"
-    r"|throughout|for|in|at|on)\b",
+    r"^\s*(?:during|when|whenever|while|if|under|in\s+the\s+event|upon|after|before|prior\s+to|following" r"|throughout|for|in|at|on)\b",
     re.I,
 )
 _TRAILING_CONDITION = re.compile(
@@ -117,8 +144,8 @@ _FILLER = rf"(?:\s+(?:{_FILLER_WORDS})){{0,4}}"
 _COMPARATORS: list[tuple[str, str]] = [
     (r"(?:less|lower|smaller)\s+than\s+or\s+equal\s+to", "<="),
     (r"(?:greater|more|higher)\s+than\s+or\s+equal\s+to", ">="),
-    (r"at\s+most|up\s+to|(?:a\s+)?maximum(?:\s+value)?\s+of|within", "<="),
-    (r"at\s+least|(?:a\s+)?minimum(?:\s+value)?\s+of", ">="),
+    (r"at\s+most|up\s+to|(?:a\s+)?maximum(?:\s+value)?\s+of|within|maximum|max", "<="),
+    (r"at\s+least|(?:a\s+)?minimum(?:\s+value)?\s+of|minimum|min", ">="),
     (r"exceed(?:s|ing)?|greater\s+than|more\s+than|higher\s+than|larger\s+than|longer\s+than|above|over", ">"),
     (r"less\s+than|fewer\s+than|lower\s+than|smaller\s+than|shorter\s+than|below|under|beneath", "<"),
     (r"equal\s+to|exactly", "="),
@@ -127,28 +154,60 @@ _SYMBOLS = [("≤", "<="), ("<=", "<="), ("≥", ">="), (">=", ">="), ("<", "<")
 _WORD_ALTERNATION = "|".join(p for p, _ in _COMPARATORS)
 _SYMBOL_ALTERNATION = "|".join(re.escape(s) for s, _ in _SYMBOLS)
 _COMPARATOR_RE = re.compile(
-    rf"(?:\b(?P<word>{_WORD_ALTERNATION})\b{_FILLER}|(?P<sym>{_SYMBOL_ALTERNATION})(?:\s*\([a-z ]{{4,40}}\))?)\s*"
+    rf"(?:\b(?P<word>{_WORD_ALTERNATION})\b\.?{_FILLER}|(?P<sym>{_SYMBOL_ALTERNATION})(?:\s*\([a-z ]{{4,40}}\))?)\s*"
     rf"(?P<num>{NUMBER})(?:\s*(?P<unit>{UNIT}))?",
     re.I,
 )
 _NEGATION_BEFORE = re.compile(r"\b(not|never|no)\b(?:\s+[\w-]+){0,3}\s*$", re.I)
 _FLIP = {"<": ">=", ">": "<=", "<=": ">", ">=": "<"}
 
-_RANGE_BETWEEN = re.compile(
-    rf"\b(?:between|from)\s+(?P<a>{NUMBER})(?:\s*(?P<ua>{UNIT}))?\s+(?:and|to)\s+(?P<b>{NUMBER})\s*(?P<ub>{UNIT})", re.I
-)
-_RANGE_DASH = re.compile(
-    rf"(?P<a>{NUMBER})(?:\s*(?P<ua>{UNIT}))?\s*(?:to|–|—)\s*(?P<b>{NUMBER})\s*(?P<ub>{UNIT})"
-)
+_RANGE_BETWEEN = re.compile(rf"\b(?:between|from)\s+(?P<a>{NUMBER})(?:\s*(?P<ua>{UNIT}))?\s+(?:and|to)\s+(?P<b>{NUMBER})\s*(?P<ub>{UNIT})", re.I)
+_RANGE_DASH = re.compile(rf"(?P<a>{NUMBER})(?:\s*(?P<ua>{UNIT}))?\s*(?:to|–|—)\s*(?P<b>{NUMBER})\s*(?P<ub>{UNIT})")
 _TOLERANCE = re.compile(rf"(?P<a>{NUMBER})(?:\s*(?P<ua>{UNIT}))?\s*(?:±|\+/-|\+/−)\s*(?P<b>{NUMBER})\s*(?P<ub>{UNIT})")
+# A comparator written after the quantity: "5 V or less", "10 mm or more", "5 V maximum", "2 mm min."
+_POSTFIX = re.compile(
+    rf"(?P<num>{NUMBER})\s*(?P<unit>{UNIT})\s+(?P<post>or\s+(?:less|lower|below|fewer|smaller)|or\s+(?:more|greater|higher|above|larger)"
+    r"|maximum|minimum|max\b\.?|min\b\.?)",
+    re.I,
+)
+_AMBIGUOUS_NUMBER = re.compile(r"(?<![\d.,])\d{1,3}\.\d{3}(?![\d.,]*\d)")  # "1.000": one, or a thousand?
 _BARE_EQUAL = re.compile(rf"\bbe\s+(?P<num>{NUMBER})\s*(?P<unit>{UNIT})", re.I)
 _BARE_QUANTITY = re.compile(rf"(?P<num>{NUMBER})\s*(?P<unit>{UNIT})")
 
 _PARAMETER_NOUNS = {
-    "temperature", "pressure", "voltage", "current", "mass", "weight", "power", "frequency", "force", "load",
-    "speed", "velocity", "acceleration", "duration", "length", "width", "height", "diameter", "thickness",
-    "capacity", "torque", "resistance", "humidity", "level", "rate", "flow", "time", "life", "lifetime",
-    "concentration", "noise", "efficiency", "latency",
+    "temperature",
+    "pressure",
+    "voltage",
+    "current",
+    "mass",
+    "weight",
+    "power",
+    "frequency",
+    "force",
+    "load",
+    "speed",
+    "velocity",
+    "acceleration",
+    "duration",
+    "length",
+    "width",
+    "height",
+    "diameter",
+    "thickness",
+    "capacity",
+    "torque",
+    "resistance",
+    "humidity",
+    "level",
+    "rate",
+    "flow",
+    "time",
+    "life",
+    "lifetime",
+    "concentration",
+    "noise",
+    "efficiency",
+    "latency",
 }
 _PARAM_OF_COMPONENT = re.compile(r"^(?P<param>.{1,80}?)\s+of\s+(?:the\s+|each\s+|any\s+|all\s+)?(?P<comp>.{1,120})$", re.I)
 _ARTICLE = re.compile(r"^(?:the|a|an|each|every|all|any)\s+", re.I)
@@ -160,7 +219,7 @@ _VAGUE = re.compile(
     r"|minimi[sz]e|maximi[sz]e|if\s+possible|where\s+practical|fast|quickly|timely|efficient(?:ly)?)\b",
     re.I,
 )
-_TBD = re.compile(r"\b(?:TBD|TBR|TBC)\b")
+_TBD = UNRESOLVED_RE  # TBD/TBR/TBC, "to be determined" and placeholders such as "X V"
 _UNCLEAR_REF = re.compile(r"\b(?:as\s+(?:stated|described|specified)\s+above|see\s+above|the\s+above|aforementioned)\b", re.I)
 
 _SAFETY = re.compile(r"\b(?:safe|safety|hazard\w*|emergenc\w+|injur\w+|fail-safe|toxic\w*|fire|flammab\w+|explos\w+|crew\s+safety)\b", re.I)
@@ -209,8 +268,8 @@ def _split_atomic(text: str, offset: int) -> list[tuple[int, int]]:
     if len(modals) < 2:
         return [(offset, offset + len(text))]
     cuts = []
-    for previous, current in zip(modals, modals[1:]):
-        between = masked[previous.end(): current.start()]
+    for previous, current in zip(modals, modals[1:], strict=False):
+        between = masked[previous.end() : current.start()]
         connectives = list(_CLAUSE_CONNECTIVE.finditer(between))
         if connectives:
             cuts.append(previous.end() + connectives[-1].start())
@@ -240,11 +299,13 @@ class Extractor:
         self.section: Optional[str] = None
 
     def next_span(self, block: Block) -> str:
+        """A new passage id: document, page, block and a running number."""
         self.span_count += 1
         page = f"p{block.page:02d}" if block.page else "p00"
         return f"{self.document_id}:{page}:{block.block_id}:{self.span_count:04d}"
 
     def run(self, blocks: list[Block]) -> tuple[list[Passage], list[Requirement]]:
+        """Classify every segment and extract atomic records from the requirements."""
         passages: list[Passage] = []
         records: list[Requirement] = []
         # A flat list keeps list stems visible across block boundaries.
@@ -263,9 +324,18 @@ class Extractor:
                 in_rationale = False
             span_id = self.next_span(block)
             passage = Passage(
-                span_id=span_id, document_id=self.document_id, page=block.page, block_id=block.block_id,
-                section=self.section, start_char=segment.start, end_char=segment.end, text=text,
-                rects=block.rects_for(segment.start, segment.end), detected=candidate, modality=modality, reason=reason,
+                span_id=span_id,
+                document_id=self.document_id,
+                page=block.page,
+                block_id=block.block_id,
+                section=self.section,
+                start_char=segment.start,
+                end_char=segment.end,
+                text=text,
+                rects=block.rects_for(segment.start, segment.end),
+                detected=candidate,
+                modality=modality,
+                reason=reason,
             )
             next_is_item = index + 1 < len(all_segments) and is_list_item(all_segments[index + 1][1].text)
             item = is_list_item(text)
@@ -342,7 +412,7 @@ class Extractor:
         # A title left in front of the sentence ends where a capitalized article starts: "Food Quality The food system".
         titled = list(re.finditer(r"(?<=[a-z\])]\s)(?:The|Each|All|Any)\s", chunk))
         if titled:
-            chunk = chunk[titled[-1].start():]
+            chunk = chunk[titled[-1].start() :]
         chunk = _ARTICLE.sub("", chunk)
         return chunk or None
 
@@ -351,8 +421,15 @@ class Extractor:
         return f"req_{self.document_id.removeprefix('doc_')}_{self.record_count:03d}"
 
     def _evidence(self, block: Block, section: Optional[str], start: int, end: int) -> Evidence:
-        return Evidence(page=block.page, section=section, block_id=block.block_id, start_char=start, end_char=end,
-                        quoted_text=block.text[start:end], rects=block.rects_for(start, end))
+        return Evidence(
+            page=block.page,
+            section=section,
+            block_id=block.block_id,
+            start_char=start,
+            end_char=end,
+            quoted_text=block.text[start:end],
+            rects=block.rects_for(start, end),
+        )
 
     def _build_implicit(self, segment: Segment, span_id: str, match: re.Match) -> Requirement:
         block = segment.block
@@ -365,12 +442,28 @@ class Extractor:
         flags = ["implicit_requirement"] + (["decimal_comma"] if decimal_comma else [])
         name = match.group("name").strip()
         return Requirement(
-            requirement_id=self._new_id(), document_id=self.document_id, source_sha256=self.sha256, span_id=span_id,
-            requirement_type="performance", component=None, action_or_state=name,
-            constraints=[Constraint(parameter=self._parameter(unit, name, flags), operator=operator, value=value, unit=unit,
-                                    surface_text=block.text[surface_start:surface_end], start_char=surface_start, end_char=surface_end)],
+            requirement_id=self._new_id(),
+            document_id=self.document_id,
+            source_sha256=self.sha256,
+            span_id=span_id,
+            requirement_type="performance",
+            component=None,
+            action_or_state=name,
+            constraints=[
+                Constraint(
+                    parameter=self._parameter(unit, name, flags),
+                    operator=operator,
+                    value=value,
+                    unit=unit,
+                    surface_text=block.text[surface_start:surface_end],
+                    start_char=surface_start,
+                    end_char=surface_end,
+                )
+            ],
             evidence=self._evidence(block, self.section, segment.start, segment.end),
-            quality_flags=flags, trace=[f"implicit:{keyword} … : value", f"operator:{keyword}→{operator}"], method=BASELINE_VERSION,
+            quality_flags=flags,
+            trace=[f"implicit:{keyword} … : value", f"operator:{keyword}→{operator}"],
+            method=BASELINE_VERSION,
         )
 
     @staticmethod
@@ -381,8 +474,9 @@ class Extractor:
             return None
         return dim
 
-    def _build(self, segment: Segment, span_id: str, start: int, end: int,
-               inherited: Optional[Inherited] = None, sibling: bool = False) -> Requirement:
+    def _build(
+        self, segment: Segment, span_id: str, start: int, end: int, inherited: Optional[Inherited] = None, sibling: bool = False
+    ) -> Requirement:
         block = segment.block
         text = block.text
         clause = text[start:end]
@@ -431,7 +525,7 @@ class Extractor:
                 region_end = trailing.start()
                 trace.append("condition:trailing clause")
 
-        condition_text = text[condition_span[0]:condition_span[1]] if condition_span else None
+        condition_text = text[condition_span[0] : condition_span[1]] if condition_span else None
         constraints, first_comparator = self._constraints(text, modal_start, modal_end, region_end, condition_text, flags, trace)
 
         if inherited is not None and modal is None:
@@ -469,12 +563,22 @@ class Extractor:
             source_label = block_prefix.group(1) or block_prefix.group(2)
 
         return Requirement(
-            requirement_id=self._new_id(), document_id=self.document_id, source_sha256=self.sha256, span_id=span_id,
-            source_label=source_label, requirement_type=requirement_type, component=component, action_or_state=state,
-            negated=negated, condition=condition_text,
-            exception=text[exception_span[0]:exception_span[1]] if exception_span else None,
-            constraints=constraints, evidence=self._evidence(block, self.section, start, end),
-            quality_flags=sorted(set(flags)), trace=trace, method=BASELINE_VERSION,
+            requirement_id=self._new_id(),
+            document_id=self.document_id,
+            source_sha256=self.sha256,
+            span_id=span_id,
+            source_label=source_label,
+            requirement_type=requirement_type,
+            component=component,
+            action_or_state=state,
+            negated=negated,
+            condition=condition_text,
+            exception=text[exception_span[0] : exception_span[1]] if exception_span else None,
+            constraints=constraints,
+            evidence=self._evidence(block, self.section, start, end),
+            quality_flags=sorted(set(flags)),
+            trace=trace,
+            method=BASELINE_VERSION,
         )
 
     @staticmethod
@@ -524,8 +628,9 @@ class Extractor:
         if lower and upper and len(units) == 1 and max(lower) > min(upper):
             flags.append("conflicting_threshold")
 
-    def _constraints(self, text: str, modal_start: int, start: int, end: int, condition: Optional[str],
-                     flags: list[str], trace: list[str]) -> tuple[list[Constraint], int]:
+    def _constraints(
+        self, text: str, modal_start: int, start: int, end: int, condition: Optional[str], flags: list[str], trace: list[str]
+    ) -> tuple[list[Constraint], int]:
         """Return the constraints and the position where the first limit expression begins."""
         found: list[Constraint] = []
         taken: list[tuple[int, int]] = []
@@ -538,13 +643,26 @@ class Extractor:
             value, decimal_comma = parse_number(number)
             if decimal_comma:
                 flags.append("decimal_comma")
+            if _AMBIGUOUS_NUMBER.fullmatch(number.lstrip("-+−–")):
+                flags.append("ambiguous_number")  # read with a decimal point; an expert confirms
             unit = canonical_unit(unit_surface)
             if unit is None:
                 flags.append("undefined_unit")
-            found.append(Constraint(parameter=self._parameter(unit, None, flags), operator=operator, value=value,
-                                    tolerance=tolerance, unit=unit, condition=condition, surface_text=text[s:e], start_char=s, end_char=e))
+            found.append(
+                Constraint(
+                    parameter=self._parameter(unit, None, flags),
+                    operator=operator,
+                    value=value,
+                    tolerance=tolerance,
+                    unit=unit,
+                    condition=condition,
+                    surface_text=text[s:e],
+                    start_char=s,
+                    end_char=e,
+                )
+            )
 
-        for pattern, name in ((_TOLERANCE, "tolerance"),):
+        for pattern, _name in ((_TOLERANCE, "tolerance"),):
             for m in pattern.finditer(region):
                 s, e = start + m.start(), start + m.end()
                 if free(s, e):
@@ -593,6 +711,15 @@ class Extractor:
             taken.append((max(surface_start, start), e))
             add(surface_start, e, operator, m.group("num"), m.group("unit"))
 
+        for m in _POSTFIX.finditer(region):
+            s, e = start + m.start(), start + m.end()
+            if free(s, e):
+                post = re.sub(r"\s+", " ", m.group("post").lower()).rstrip(".")
+                operator = "<=" if post in ("maximum", "max") or post.split()[-1] in ("less", "lower", "below", "fewer", "smaller") else ">="
+                taken.append((s, e))
+                add(s, e, operator, m.group("num"), m.group("unit"))
+                trace.append(f"operator:{post} after the quantity → {operator}")
+
         for m in _BARE_EQUAL.finditer(region):
             s, e = start + m.start(), start + m.end()
             if free(s, e):
@@ -609,8 +736,66 @@ class Extractor:
                 trace.append("constraint:quantity without comparator")
 
         found.sort(key=lambda c: (c.start_char, c.operator != ">="))
+        self._share_trailing_unit(text, found, flags, trace)
         return found, min((a for a, _ in taken), default=end)
+
+    def _share_trailing_unit(self, text: str, found: list[Constraint], flags: list[str], trace: list[str]) -> None:
+        """ "at least 10 and at most 20 mm": the unit written once after the second bound belongs to both.
+
+        Like "between 10 and 20 mm", both bounds then quote the whole phrase, so the unit is in each one's words.
+        Only two adjacent bounds joined by "and"/"or"/"to" are combined, and the trace says so.
+        """
+        for first, second in zip(found, found[1:], strict=False):
+            if first.unit is not None or second.unit is None or first.end_char is None or second.start_char is None:
+                continue
+            if not re.fullmatch(r"\s*(?:,\s*)?(?:and|or|to)\s*", text[first.end_char : second.start_char], re.I):
+                continue
+            start, end = first.start_char, second.end_char
+            first.unit = second.unit
+            first.parameter = self._parameter(first.unit, None, flags)
+            for constraint in (first, second):
+                constraint.surface_text, constraint.start_char, constraint.end_char = text[start:end], start, end
+            trace.append(f"unit:{second.unit} written once after the second bound, shared with the first")
+        if all(c.unit is not None for c in found):
+            while "undefined_unit" in flags:
+                flags.remove("undefined_unit")
 
 
 def extract(blocks: list[Block], document_id: str, sha256: str) -> tuple[list[Passage], list[Requirement]]:
+    """Run B0 on parsed blocks: every passage with its decision, and the requirement records."""
     return Extractor(document_id, sha256).run(blocks)
+
+
+def extract_passage_fields(
+    block: Block, start: int, end: int, span_id: str, document_id: str, sha256: str, section: Optional[str] = None
+) -> list[Requirement]:
+    """Fill the shared record fields for one passage with B0's field rules, whatever detector selected it.
+
+    Detector-only methods (B1, B2) use this so that they return the same schema as B0. The passage is treated on
+    its own: list-stem context from neighbouring passages is not available, so nothing is inherited from them.
+    """
+    extractor = Extractor(document_id, sha256)
+    extractor.section = section
+    segment = Segment(block, start, end)
+    text = segment.text
+    implicit = _IMPLICIT.match(text)
+    if implicit and not _MANDATORY.search(_mask_quotes(text)):
+        return [extractor._build_implicit(segment, span_id, implicit)]
+
+    records: list[Requirement] = []
+    inherited: Optional[Inherited] = None
+    for clause_start, clause_end in _split_atomic(text, start):
+        s, e = _trim(block.text, clause_start, clause_end, ",;")
+        s = Extractor._skip_connective(block.text, s, e)
+        if e <= s:
+            continue
+        record = extractor._build(segment, span_id, s, e, inherited=inherited, sibling=inherited is not None)
+        if not _MANDATORY.search(_mask_quotes(block.text[s:e])):
+            # _build assumes a list item when no modal is present; here the detector chose the passage instead.
+            record.trace = [
+                "modal:none found, passage selected by the detector" if t == "modal:inherited from list stem" else t for t in record.trace
+            ]
+        records.append(record)
+        if inherited is None:
+            inherited = Extractor._context_from(record)
+    return records

@@ -1,0 +1,10 @@
+{
+ "candidates": 0,
+ "configured": true,
+ "external_ok": false,
+ "gate": null,
+ "max_candidates": 600,
+ "model": "deepseek/deepseek-v4.1-flash",
+ "refused": "This document is not marked for external use, so no text from it may be sent to an external provider.",
+ "run": null
+}

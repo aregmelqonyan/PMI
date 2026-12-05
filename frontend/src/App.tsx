@@ -1,6 +1,7 @@
-import { FileStack, FlaskConical, Gauge, Layers3 } from "lucide-react";
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
-import { NavLink, Navigate, Route, Routes } from "react-router-dom";
+import { AlertTriangle, FileStack, FlaskConical, Gauge, Layers3, RefreshCw } from "lucide-react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Link, NavLink, Navigate, Route, Routes } from "react-router-dom";
+import { api, connection } from "./api";
 import { loadReviewer, saveReviewer } from "./format";
 import DocumentsPage from "./pages/DocumentsPage";
 import EvaluationPage from "./pages/EvaluationPage";
@@ -30,6 +31,35 @@ function Provider({ reviewer, children }: { reviewer: string; children: (toast: 
     </div>
   ) : null;
   return <AppContext.Provider value={value}>{children(element)}</AppContext.Provider>;
+}
+
+/** Server status the reviewer must know about: a slow start, and storage that does not survive a restart. */
+function StatusBanners() {
+  const [waking, setWaking] = useState(false);
+  const [ephemeral, setEphemeral] = useState(false);
+  useEffect(() => connection.subscribe(setWaking), []);
+  useEffect(() => {
+    api.health().then((health) => setEphemeral(health.storage === "ephemeral"), () => undefined);
+  }, []);
+  return (
+    <>
+      {waking && (
+        <div className="banner banner-info" role="status" aria-live="polite">
+          <RefreshCw size={15} className="spin" />
+          <span>Waking up the server. A free host sleeps when idle and can take up to a minute to start. Your request will continue automatically.</span>
+        </div>
+      )}
+      {ephemeral && (
+        <div className="banner banner-warn" role="note">
+          <AlertTriangle size={15} />
+          <span>
+            Storage on this server is temporary: uploads, labels and review decisions are lost when it restarts or sleeps.{" "}
+            <Link to="/documents#backup">Download a backup</Link> before you leave, and restore it next time.
+          </span>
+        </div>
+      )}
+    </>
+  );
 }
 
 const NAV = [
@@ -78,6 +108,7 @@ export default function App() {
             </div>
           </aside>
           <main className="content">
+            <StatusBanners />
             <Routes>
               <Route path="/" element={<Navigate to="/documents" replace />} />
               <Route path="/documents" element={<DocumentsPage />} />

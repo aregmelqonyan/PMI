@@ -18,9 +18,48 @@ interface Props {
   onDecide: (decision: "accepted" | "rejected" | "unreviewed") => void;
   onSave: (edits: RecordEdits) => Promise<void>;
   onRestore: () => void;
+  onUndo: () => void;
 }
 
-export default function RecordDetail({ item, meta, editing, onEditing, onLocate, onDecide, onSave, onRestore }: Props) {
+const COMPARED: { key: keyof RecordItem["record"]; label: string }[] = [
+  { key: "component", label: "Component" },
+  { key: "action_or_state", label: "Action or state" },
+  { key: "condition", label: "Condition" },
+  { key: "exception", label: "Exception" },
+  { key: "requirement_type", label: "Type" },
+  { key: "negated", label: "Negated" },
+];
+
+function show(value: unknown): string {
+  if (value === null || value === undefined || value === "") return "—";
+  return typeof value === "boolean" ? (value ? "yes" : "no") : String(value);
+}
+
+function constraintText(record: RecordItem["record"]): string {
+  return record.constraints.map((c) => `${c.parameter ? `${c.parameter} ` : ""}${c.operator ?? "?"} ${c.value ?? "?"}${c.unit ? ` ${c.unit}` : ""}`).join("; ") || "—";
+}
+
+/** The method's original output next to the current (corrected) values. The original is never changed. */
+function OriginalComparison({ item }: { item: RecordItem }) {
+  const original = item.original_record;
+  if (!original) return null;
+  const rows = COMPARED.filter(({ key }) => JSON.stringify(original[key]) !== JSON.stringify(item.record[key]))
+    .map(({ key, label }) => ({ label, before: show(original[key]), after: show(item.record[key]) }));
+  if (constraintText(original) !== constraintText(item.record)) rows.push({ label: "Constraints", before: constraintText(original), after: constraintText(item.record) });
+  if (rows.length === 0) return null;
+  return (
+    <div className="block">
+      <div className="block-title"><span>Changes from the original output</span></div>
+      <table className="table compare-original">
+        <thead><tr><th>Field</th><th>Original output</th><th>Current value</th></tr></thead>
+        <tbody>{rows.map((row) => <tr key={row.label}><td>{row.label}</td><td><del>{row.before}</del></td><td><ins>{row.after}</ins></td></tr>)}</tbody>
+      </table>
+      <p className="fineprint">The original output is kept unchanged in the change log; “Restore original” brings it back.</p>
+    </div>
+  );
+}
+
+export default function RecordDetail({ item, meta, editing, onEditing, onLocate, onDecide, onSave, onRestore, onUndo }: Props) {
   const { record, validation, review_status: status } = item;
   const failed = validation.overall === "abstain";
   const reviewed = status !== "unreviewed";
@@ -60,6 +99,8 @@ export default function RecordDetail({ item, meta, editing, onEditing, onLocate,
                 </span>
               </div>
             </div>
+
+            <OriginalComparison item={item} />
 
             {record.constraints.length > 0 && (
               <div className="block">
@@ -120,6 +161,9 @@ export default function RecordDetail({ item, meta, editing, onEditing, onLocate,
         <footer className="actions">
           {failed && !reviewed && <p className="override-note">A check failed. Accepting records an expert override.</p>}
           <div className="action-row">
+            <button className="btn btn-quiet" onClick={onUndo} title="Undo the last action on this record (U)">
+              <RotateCcw size={14} /> Undo <kbd>U</kbd>
+            </button>
             {reviewed ? (
               <button className="btn" onClick={() => onDecide("unreviewed")}>
                 <Undo2 size={15} /> Reopen
@@ -130,7 +174,7 @@ export default function RecordDetail({ item, meta, editing, onEditing, onLocate,
               </button>
             )}
             <button className="btn" onClick={() => onEditing(true)}>
-              <Pencil size={14} /> Correct <kbd>E</kbd>
+              <Pencil size={14} /> Correct <kbd>C</kbd>
             </button>
             <button className="btn btn-primary" disabled={status === "accepted" || status === "edited"} onClick={() => onDecide("accepted")}>
               <Check size={15} /> {failed ? "Accept anyway" : "Accept"} <kbd>A</kbd>
@@ -166,7 +210,10 @@ const ACTION_TEXT: Record<string, string> = {
   unreviewed: "Reopened",
   reopened: "Reopened",
   restore_original: "Restored original output",
+  undo: "Undid the previous action",
 };
+
+const STATUS_TEXT: Record<string, string> = { unreviewed: "unreviewed", accepted: "accepted", edited: "corrected", rejected: "rejected" };
 
 function HistoryPanel({ recordId, version }: { recordId: string; version: string }) {
   const [events, setEvents] = useState<HistoryEvent[] | null>(null);
@@ -179,7 +226,8 @@ function HistoryPanel({ recordId, version }: { recordId: string; version: string
   }, [recordId, version]);
 
   return (
-    <Disclosure title={`Audit trail${events?.length ? ` (${events.length})` : ""}`}>
+    <Disclosure title={`Change log${events?.length ? ` (${events.length})` : ""}`}>
+      {events === null && <p className="fineprint" role="status">Loading the change log…</p>}
       {events && events.length === 0 && <p className="fineprint">No human action yet. The original output is preserved.</p>}
       <ol className="history">
         {events?.map((event) => (
@@ -188,7 +236,9 @@ function HistoryPanel({ recordId, version }: { recordId: string; version: string
             <span>
               {event.actor} · {dateTime(event.at)}
               {event.elapsed_ms > 0 && ` · ${duration(event.elapsed_ms)}`}
+              {event.status_before && event.status_after && event.status_before !== event.status_after && ` · ${STATUS_TEXT[event.status_before] ?? event.status_before} → ${STATUS_TEXT[event.status_after] ?? event.status_after}`}
             </span>
+            {event.note && <span className="fineprint">{event.note}</span>}
           </li>
         ))}
       </ol>
@@ -197,6 +247,12 @@ function HistoryPanel({ recordId, version }: { recordId: string; version: string
 }
 
 const nullable = (value: string) => (value.trim() === "" ? null : value);
+
+/** The method's original value under an edited field, shown only when the field now differs from it. */
+function Original({ value, current }: { value: string | null | undefined; current: string }) {
+  if ((value ?? "") === current) return null;
+  return <small className="original-value">Original output: {value ? `“${value}”` : "empty"}</small>;
+}
 
 function EditForm({ item, meta, onCancel, onSave, onRestore }: { item: RecordItem; meta: Meta | null; onCancel: () => void; onSave: (edits: RecordEdits) => Promise<void>; onRestore: () => void }) {
   const { notify } = useApp();
@@ -233,10 +289,10 @@ function EditForm({ item, meta, onCancel, onSave, onRestore }: { item: RecordIte
       }}
     >
       <Quote evidence={record.evidence} constraints={record.constraints} />
-      <label>Component<input value={component} onChange={(e) => setComponent(e.target.value)} /></label>
-      <label>Action or state<input value={action} onChange={(e) => setAction(e.target.value)} /></label>
-      <label>Condition<input value={condition} onChange={(e) => setCondition(e.target.value)} /></label>
-      <label>Exception<input value={exception} onChange={(e) => setException(e.target.value)} /></label>
+      <label>Component<input value={component} onChange={(e) => setComponent(e.target.value)} /><Original value={item.original_record?.component} current={component} /></label>
+      <label>Action or state<input value={action} onChange={(e) => setAction(e.target.value)} /><Original value={item.original_record?.action_or_state} current={action} /></label>
+      <label>Condition<input value={condition} onChange={(e) => setCondition(e.target.value)} /><Original value={item.original_record?.condition} current={condition} /></label>
+      <label>Exception<input value={exception} onChange={(e) => setException(e.target.value)} /><Original value={item.original_record?.exception} current={exception} /></label>
       <label>
         Requirement type
         <select value={type} onChange={(e) => setType(e.target.value as RequirementType)}>

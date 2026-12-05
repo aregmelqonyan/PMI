@@ -1,0 +1,312 @@
+{
+ "agreement": {
+  "documents_double_labeled": 0,
+  "label_status": {},
+  "passages_double_labeled": 0,
+  "status": "no_double_annotations"
+ },
+ "by_partition": {
+  "bootstrap_resamples": 2000,
+  "method": "b0",
+  "partitions": {
+   "test": {
+    "by_document": [],
+    "constraints": {
+     "counts": {
+      "fn": 0,
+      "fp": 0,
+      "reversed_operator": 0,
+      "tp": 0
+     },
+     "gold_requirements": 0,
+     "metrics": null,
+     "passages_in_scope": 0,
+     "requirement_passages_without_gold": 0,
+     "status": "no_gold"
+    },
+    "detection": {
+     "confusion": {
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "tp": 0
+     },
+     "documents_labeled": 0,
+     "labeled": 0,
+     "metrics": null,
+     "status": "no_labels",
+     "uncertain_excluded": 0
+    },
+    "documents": 0,
+    "source_link": {
+     "counts": {
+      "gold": 0,
+      "linked": 0,
+      "predicted": 0
+     },
+     "metrics": null,
+     "status": "no_gold",
+     "threshold": 0.5
+    },
+    "unsupported": {
+     "counts": {
+      "assertions": 0,
+      "unsupported": 0
+     },
+     "metrics": null,
+     "records": 0,
+     "status": "no_records"
+    }
+   },
+   "train": {
+    "by_document": [],
+    "constraints": {
+     "counts": {
+      "fn": 0,
+      "fp": 0,
+      "reversed_operator": 0,
+      "tp": 0
+     },
+     "gold_requirements": 0,
+     "metrics": null,
+     "passages_in_scope": 0,
+     "requirement_passages_without_gold": 0,
+     "status": "no_gold"
+    },
+    "detection": {
+     "confusion": {
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "tp": 0
+     },
+     "documents_labeled": 0,
+     "labeled": 0,
+     "metrics": null,
+     "status": "no_labels",
+     "uncertain_excluded": 0
+    },
+    "documents": 0,
+    "source_link": {
+     "counts": {
+      "gold": 0,
+      "linked": 0,
+      "predicted": 0
+     },
+     "metrics": null,
+     "status": "no_gold",
+     "threshold": 0.5
+    },
+    "unsupported": {
+     "counts": {
+      "assertions": 0,
+      "unsupported": 0
+     },
+     "metrics": null,
+     "records": 0,
+     "status": "no_records"
+    }
+   },
+   "unassigned": {
+    "by_document": [
+     {
+      "constraints": null,
+      "detection": null,
+      "document_id": "doc_4ae67e64c1",
+      "filename": "synthetic-battery-subsystem-spec.pdf",
+      "gold_requirements": 0,
+      "labeled": 0,
+      "source_link_accuracy": null,
+      "unsupported_rate": 0.0
+     }
+    ],
+    "constraints": {
+     "counts": {
+      "fn": 0,
+      "fp": 0,
+      "reversed_operator": 0,
+      "tp": 0
+     },
+     "gold_requirements": 0,
+     "metrics": null,
+     "passages_in_scope": 0,
+     "requirement_passages_without_gold": 0,
+     "status": "no_gold"
+    },
+    "detection": {
+     "confusion": {
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "tp": 0
+     },
+     "documents_labeled": 0,
+     "labeled": 0,
+     "metrics": null,
+     "status": "no_labels",
+     "uncertain_excluded": 0
+    },
+    "documents": 1,
+    "source_link": {
+     "counts": {
+      "gold": 0,
+      "linked": 0,
+      "predicted": 0
+     },
+     "metrics": null,
+     "status": "no_gold",
+     "threshold": 0.5
+    },
+    "unsupported": {
+     "counts": {
+      "assertions": 47,
+      "unsupported": 0
+     },
+     "metrics": {
+      "rate": {
+       "ci95": null,
+       "value": 0.0
+      }
+     },
+     "records": 15,
+     "status": "ok"
+    }
+   },
+   "validation": {
+    "by_document": [],
+    "constraints": {
+     "counts": {
+      "fn": 0,
+      "fp": 0,
+      "reversed_operator": 0,
+      "tp": 0
+     },
+     "gold_requirements": 0,
+     "metrics": null,
+     "passages_in_scope": 0,
+     "requirement_passages_without_gold": 0,
+     "status": "no_gold"
+    },
+    "detection": {
+     "confusion": {
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "tp": 0
+     },
+     "documents_labeled": 0,
+     "labeled": 0,
+     "metrics": null,
+     "status": "no_labels",
+     "uncertain_excluded": 0
+    },
+    "documents": 0,
+    "source_link": {
+     "counts": {
+      "gold": 0,
+      "linked": 0,
+      "predicted": 0
+     },
+     "metrics": null,
+     "status": "no_gold",
+     "threshold": 0.5
+    },
+    "unsupported": {
+     "counts": {
+      "assertions": 0,
+      "unsupported": 0
+     },
+     "metrics": null,
+     "records": 0,
+     "status": "no_records"
+    }
+   }
+  },
+  "span_iou_threshold": 0.5
+ },
+ "detection": {
+  "confusion": {
+   "fn": 0,
+   "fp": 0,
+   "tn": 0,
+   "tp": 0
+  },
+  "documents": [],
+  "errors": [],
+  "f1": null,
+  "f1_ci95": null,
+  "labeled": 0,
+  "macro_f1": null,
+  "precision": null,
+  "recall": null,
+  "uncertain_excluded": 0
+ },
+ "documents": 1,
+ "learned": {
+  "methods": {
+   "b1": {
+    "reason": "B1 has not been trained. Run from backend/: .venv/bin/python -m engireq.b1 train",
+    "status": "not_trained"
+   },
+   "b2": {
+    "reason": "B2 has not been trained. Run from backend/: .venv/bin/python -m engireq.b2 train",
+    "status": "not_trained"
+   }
+  },
+  "partitions": {},
+  "status": "none_trained"
+ },
+ "llm": {
+  "partitions": {},
+  "reason": "No finished AI runs on real documents. Run B3 or B4 on a document marked for external use.",
+  "status": "no_runs",
+  "variants": []
+ },
+ "partition": "all",
+ "review": {
+  "accepted_unchanged_rate": null,
+  "field_edits": {
+   "action_or_state": 0,
+   "component": 0,
+   "condition": 0,
+   "constraints": 0,
+   "exception": 0,
+   "negated": 0,
+   "requirement_type": 0
+  },
+  "kept_rate": null,
+  "median_ms_per_kept_record": null,
+  "reviewed": 0,
+  "status": {
+   "accepted": 0,
+   "edited": 0,
+   "rejected": 0,
+   "unreviewed": 15
+  },
+  "total_records": 15,
+  "validator_outcomes": {
+   "abstain": {
+    "accepted": 0,
+    "edited": 0,
+    "rejected": 0,
+    "total": 1,
+    "unreviewed": 1
+   },
+   "pass": {
+    "accepted": 0,
+    "edited": 0,
+    "rejected": 0,
+    "total": 9,
+    "unreviewed": 9
+   },
+   "warn": {
+    "accepted": 0,
+    "edited": 0,
+    "rejected": 0,
+    "total": 5,
+    "unreviewed": 5
+   }
+  }
+ },
+ "synthetic_documents": 1
+}

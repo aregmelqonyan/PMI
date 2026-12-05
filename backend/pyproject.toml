@@ -1,0 +1,19 @@
+# Lint and format settings for the backend (ruff). Run from backend/:
+#   .venv/bin/ruff check . && .venv/bin/ruff format --check .
+[tool.ruff]
+line-length = 150
+target-version = "py311"
+extend-exclude = [".venv", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]
+ignore = [
+  "E731",  # small lambdas are used on purpose in tests and table definitions
+  "B008",  # FastAPI declares parameters with File()/Query() defaults
+  "UP007", # Optional[...] is kept for readability next to the pydantic models
+  "UP038", # isinstance with a tuple is kept; ruff itself deprecates this rule
+  "E741",  # short names such as l and r (left, right) are clearer in geometry code
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402"]  # tests set environment variables before importing engireq

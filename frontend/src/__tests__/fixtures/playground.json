@@ -1,0 +1,106 @@
+{
+ "passages": [
+  {
+   "block_id": "b001",
+   "detected": true,
+   "document_id": "playground",
+   "end_char": 34,
+   "modality": "mandatory",
+   "page": null,
+   "reason": "Mandatory modal cue",
+   "record_ids": [
+    "req_playground_001"
+   ],
+   "rects": [],
+   "section": null,
+   "span_id": "playground:p00:b001:0001",
+   "start_char": 0,
+   "text": "The relay shall open within 50 ms."
+  }
+ ],
+ "records": [
+  {
+   "record": {
+    "action_or_state": "open",
+    "component": "relay",
+    "condition": null,
+    "constraints": [
+     {
+      "condition": null,
+      "end_char": 33,
+      "operator": "<=",
+      "parameter": "duration",
+      "start_char": 21,
+      "surface_text": "within 50 ms",
+      "tolerance": null,
+      "unit": "ms",
+      "value": 50.0
+     }
+    ],
+    "document_id": "playground",
+    "evidence": {
+     "block_id": "b001",
+     "end_char": 34,
+     "page": null,
+     "quoted_text": "The relay shall open within 50 ms.",
+     "rects": [],
+     "section": null,
+     "start_char": 0
+    },
+    "exception": null,
+    "is_requirement": true,
+    "method": "B0-rules@0.1.0",
+    "modality": "mandatory",
+    "negated": false,
+    "quality_flags": [],
+    "requirement_id": "req_playground_001",
+    "requirement_type": "performance",
+    "source_label": null,
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "span_id": "playground:p00:b001:0001",
+    "trace": [
+     "modal:shall",
+     "operator:within \u2192 <="
+    ]
+   },
+   "validation": {
+    "checks": [
+     {
+      "detail": "All fields have the expected types and allowed values.",
+      "id": "schema",
+      "label": "Schema",
+      "status": "pass"
+     },
+     {
+      "detail": "The quote is identical to source characters 0\u201334.",
+      "id": "span",
+      "label": "Exact source span",
+      "status": "pass"
+     },
+     {
+      "detail": "Every text field appears in the quoted source.",
+      "id": "grounding",
+      "label": "Fields worded as in source",
+      "status": "pass"
+     },
+     {
+      "detail": "Each value, unit and operator agrees with its quoted words.",
+      "id": "constraints",
+      "label": "Value, unit and operator",
+      "status": "pass"
+     },
+     {
+      "detail": "No ambiguity patterns were found.",
+      "id": "quality",
+      "label": "Expert attention",
+      "status": "pass"
+     }
+    ],
+    "overall": "pass",
+    "schema_status": "valid",
+    "source_alignment_status": "verified"
+   }
+  }
+ ],
+ "source": "The relay shall open within 50 ms."
+}

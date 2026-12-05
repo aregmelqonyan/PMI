@@ -2,6 +2,7 @@
 
 Slots are null when the source does not state them. A missing value is never filled in.
 """
+
 from __future__ import annotations
 
 from typing import Literal, Optional
@@ -13,7 +14,8 @@ Modality = Literal["mandatory", "recommended", "permitted", "informational"]
 RequirementType = Literal["functional", "performance", "interface", "safety", "environmental", "other"]
 GoldLabel = Literal["requirement", "non_requirement", "uncertain"]
 Decision = Literal["accepted", "rejected", "unreviewed"]
-Partition = Literal["unassigned", "dev", "test"]
+Partition = Literal["unassigned", "train", "validation", "test"]
+AnnotatorRole = Literal["A", "B", "adjudicated"]
 
 
 class Constraint(BaseModel):
@@ -109,11 +111,45 @@ class DecisionBody(BaseModel):
 class LabelBody(BaseModel):
     label: Optional[GoldLabel] = None
     reviewer: str = Field(default="reviewer", max_length=80)
+    role: AnnotatorRole = "A"  # annotator A, annotator B, or the adjudicated decision
+    note: Optional[str] = Field(default=None, max_length=1000)
 
 
 class DocumentPatch(BaseModel):
-    partition: Partition
+    partition: Optional[Partition] = None
+    external_ok: Optional[bool] = None  # may passage text be sent to an external AI provider
 
 
 class PlaygroundBody(BaseModel):
     text: str = Field(min_length=1, max_length=5000)
+    method: Literal["b0", "ai"] = "b0"
+
+
+class GoldConstraint(BaseModel):
+    """A numeric limit as the labeler reads it in the source. Operator and value are required for an exact match."""
+
+    parameter: Optional[str] = Field(default=None, max_length=200)
+    operator: Operator
+    value: float
+    unit: Optional[str] = Field(default=None, max_length=40)
+    condition: Optional[str] = Field(default=None, max_length=1000)
+
+
+class GoldRequirementBody(BaseModel):
+    """One atomic requirement inside a passage. The quote must be copied exactly from the passage text."""
+
+    quote: str = Field(min_length=1, max_length=5000)
+    component: Optional[str] = Field(default=None, max_length=500)
+    action_or_state: Optional[str] = Field(default=None, max_length=500)
+    modality: Modality = "mandatory"
+    constraints: list[GoldConstraint] = Field(default_factory=list, max_length=50)
+    annotator: str = Field(default="reviewer", max_length=80)
+    role: AnnotatorRole = "A"
+
+
+class AiRunBody(BaseModel):
+    page_from: Optional[int] = Field(default=None, ge=1)
+    page_to: Optional[int] = Field(default=None, ge=1)
+    constrained: bool = True  # strict JSON schema enforced by the provider; False for the unconstrained ablation
+    context: bool = True  # section header and neighbouring passages in the prompt
+    gate: Literal["auto", "b2", "b1", "none"] = "auto"  # "none" runs B3 on every passage; otherwise B4

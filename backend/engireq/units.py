@@ -1,4 +1,5 @@
 """Number and unit recognition shared by the extractor and the validator."""
+
 from __future__ import annotations
 
 import re
@@ -6,8 +7,10 @@ from typing import Optional
 
 # canonical unit -> (dimension, surface forms). Matching is case-sensitive on purpose: m != M.
 UNIT_TABLE: dict[str, tuple[str, list[str]]] = {
-    "degC": ("temperature", ["°C", "° C", "ºC", "℃", "degrees Celsius", "degree Celsius", "degrees C",
-                             "deg C", "degC", "degrees centigrade", "Celsius"]),
+    "degC": (
+        "temperature",
+        ["°C", "° C", "ºC", "℃", "degrees Celsius", "degree Celsius", "degrees C", "deg C", "degC", "degrees centigrade", "Celsius"],
+    ),
     "degF": ("temperature", ["°F", "° F", "ºF", "degrees Fahrenheit", "degree Fahrenheit", "deg F", "degF"]),
     "K": ("temperature", ["K", "kelvin", "Kelvin"]),
     "um": ("length", ["µm", "μm", "um", "micrometers", "micrometres", "microns"]),
@@ -73,6 +76,10 @@ UNIT_TABLE: dict[str, tuple[str, list[str]]] = {
     "L": ("volume", ["L", "liters", "litres", "liter", "litre"]),
     "mL": ("volume", ["mL", "ml", "milliliters", "millilitres", "milliliter", "millilitre"]),
     "L/min": ("flow_rate", ["L/min", "l/min", "lpm", "liters per minute", "litres per minute"]),
+    "L/h": ("flow_rate", ["L/h", "l/h", "liters per hour", "litres per hour"]),
+    "m3": ("volume", ["m³", "m3", "m^3", "cubic meters", "cubic metres"]),
+    "m3/h": ("flow_rate", ["m³/h", "m3/h", "m^3/h", "cubic meters per hour", "cubic metres per hour"]),
+    "rpm": ("rotational_speed", ["rpm", "RPM", "r/min", "rev/min", "revolutions per minute"]),
     "W/m2": ("irradiance", ["W/m²", "W/m2", "W/m^2"]),
     "Mbps": ("data_rate", ["Mbps", "Mbit/s"]),
     "kbps": ("data_rate", ["kbps", "kbit/s"]),
@@ -87,9 +94,10 @@ _SURFACE_TO_CANONICAL = {s: c for c, (_, surfaces) in UNIT_TABLE.items() for s i
 _ALTERNATION = "|".join(re.escape(s) for s in sorted(_SURFACE_TO_CANONICAL, key=len, reverse=True))
 _DENOMINATORS = r"s|sec|min|h|hr|day|m3|m³|m2|m²|m|kg|L|cm2|cm²|K|°C"
 
-# A unit must not run into a following letter or digit, so "5 Apples" has no unit.
-UNIT = rf"(?:{_ALTERNATION})(?:/(?:{_DENOMINATORS}))?(?![A-Za-z0-9²³])"
-_NUM_CORE = r"(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?(?:[eE][-+]?\d+)?)"
+# A unit must not touch a letter on either side, so "5 Apples" has no unit and "mating" holds no gram.
+UNIT = rf"(?<![A-Za-z])(?:{_ALTERNATION})(?:/(?:{_DENOMINATORS}))?(?![A-Za-z0-9²³])"
+# European grouping with a decimal comma ("1.000,5") is only accepted in that unambiguous form; "1.000" alone stays 1.0.
+_NUM_CORE = r"(?:\d{1,3}(?:\.\d{3})+,\d+|\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?(?:[eE][-+]?\d+)?)"
 NUMBER = rf"(?<![\w.,])[-+−–]?{_NUM_CORE}(?![\w]*[.,]\d)"
 
 UNIT_RE = re.compile(UNIT)
@@ -99,6 +107,8 @@ NUMBER_RE = re.compile(NUMBER)
 def parse_number(surface: str) -> tuple[float, bool]:
     """Return (value, used_decimal_comma). A comma before exactly 3 digits is a thousands separator."""
     cleaned = surface.strip().replace("−", "-").replace("–", "-")
+    if re.fullmatch(r"[-+]?\d{1,3}(?:\.\d{3})+,\d+", cleaned):  # 1.000,5 -> 1000.5
+        return float(cleaned.replace(".", "").replace(",", ".")), True
     if re.search(r",\d{3}(?:\D|$)", cleaned):
         return float(cleaned.replace(",", "")), False
     if "," in cleaned:
@@ -107,6 +117,7 @@ def parse_number(surface: str) -> tuple[float, bool]:
 
 
 def canonical_unit(surface: Optional[str]) -> Optional[str]:
+    """The canonical form of a unit as written in the source, or None if unknown."""
     if not surface:
         return None
     surface = surface.strip()
@@ -119,7 +130,31 @@ def canonical_unit(surface: Optional[str]) -> Optional[str]:
     return None
 
 
+_CANONICAL_DENOMINATORS = {"s", "min", "h", "hr", "day", "m3", "m2", "m", "kg", "L", "cm2", "K", "°C"}
+
+
+def is_canonical_unit(unit: object) -> bool:
+    """True for a unit in canonical form: a table entry, or a table entry over a canonical denominator ("kg/m3")."""
+    if not isinstance(unit, str):
+        return False
+    if unit in UNIT_TABLE:
+        return True
+    head, _, tail = unit.partition("/")
+    return bool(tail) and head in UNIT_TABLE and tail in _CANONICAL_DENOMINATORS
+
+
+# Values the source leaves open: TBD-style markers, "to be determined", and placeholders standing where a number
+# belongs ("not exceed X V", "[value]", "___"). Such a requirement has no usable value and goes to an expert.
+UNRESOLVED_RE = re.compile(
+    r"\b(?:TBD|TBR|TBC|TBS)\b"
+    r"|\b[Tt]o\s+be\s+(?:determined|confirmed|defined|decided|specified|agreed)\b"
+    rf"|(?<![\w.,])(?:X{{1,3}}|x{{2,3}}|[YN])(?=\s*(?:{_ALTERNATION})(?![A-Za-z0-9²³]))"
+    r"|\[(?:value|values|x+|n|\.\.\.|…)\]|_{3,}|\?{2,}",
+)
+
+
 def dimension(canonical: Optional[str]) -> Optional[str]:
+    """The physical dimension of a canonical unit, or None."""
     if not canonical:
         return None
     if canonical in UNIT_TABLE:
@@ -128,6 +163,7 @@ def dimension(canonical: Optional[str]) -> Optional[str]:
 
 
 def known_canonical_units() -> list[str]:
+    """Every canonical unit name."""
     return list(UNIT_TABLE)
 
 

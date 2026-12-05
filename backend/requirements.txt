@@ -1,7 +1,12 @@
-fastapi>=0.115,<1
-uvicorn>=0.30,<1
-pydantic>=2.8,<3
-python-multipart>=0.0.9
-pymupdf>=1.24,<2
-pytest>=8,<9
-httpx>=0.27,<1
+# Exact versions that the test suite was run with. Update deliberately and rerun the tests (including the golden files).
+fastapi==0.162.3
+uvicorn==0.54.0
+pydantic==2.14.3
+python-multipart==0.0.33
+pymupdf==1.28.2
+httpx==0.28.1
+scikit-learn==1.9.1
+# Imported directly by engireq; installed with scikit-learn anyway, pinned here so the version is explicit.
+numpy==2.4.6
+joblib==1.6.0
+pytest==8.4.2

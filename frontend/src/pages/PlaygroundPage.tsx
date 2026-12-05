@@ -1,10 +1,10 @@
-import { Play } from "lucide-react";
+import { Bot, ListChecks, Play } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api";
 import { useApp } from "../App";
 import { Checks, ConstraintLine, Field, OverallBadge, Quote } from "../components/Shared";
 import { humanize } from "../format";
-import type { PlaygroundResult } from "../types";
+import type { Method, PlaygroundResult } from "../types";
 
 const EXAMPLES = [
   { label: "Negated limit", text: "During continuous discharge, the battery-case temperature shall not exceed 60 degrees Celsius." },
@@ -13,6 +13,7 @@ const EXAMPLES = [
   { label: "Not binding", text: "The battery subsystem should be lightweight." },
   { label: "Implicit limit", text: "Maximum allowable load: 150 N" },
   { label: "Unresolved value", text: "The heater power shall be TBD W during lunar night." },
+  { label: "Inside a note", text: "Note: Thermal margins shall be reviewed by the design authority before each test campaign." },
 ];
 
 export default function PlaygroundPage() {
@@ -20,13 +21,14 @@ export default function PlaygroundPage() {
   const [text, setText] = useState(EXAMPLES[0].text);
   const [result, setResult] = useState<PlaygroundResult | null>(null);
   const [running, setRunning] = useState(false);
+  const [method, setMethod] = useState<Method>("b0");
 
   const run = useCallback(
-    async (value: string) => {
+    async (value: string, using: Method) => {
       if (!value.trim()) return;
       setRunning(true);
       try {
-        setResult(await api.playground(value));
+        setResult(await api.playground(value, using));
       } catch (error) {
         notify((error as Error).message, "error");
       } finally {
@@ -37,7 +39,7 @@ export default function PlaygroundPage() {
   );
 
   useEffect(() => {
-    void run(EXAMPLES[0].text);
+    void run(EXAMPLES[0].text, "b0");
   }, [run]);
 
   const nonRequirements = result?.passages.filter((p) => !p.detected) ?? [];
@@ -47,7 +49,15 @@ export default function PlaygroundPage() {
       <header className="page-head">
         <div>
           <h1>Try a sentence</h1>
-          <p>See how the B0 rules and the source checks treat any wording. Nothing here is saved.</p>
+          <p>Compare how the rules and the AI read any wording. Both go through the same source checks. Nothing is saved.</p>
+        </div>
+        <div className="segmented" role="group" aria-label="Extraction method">
+          <button className={method === "b0" ? "active" : ""} aria-pressed={method === "b0"} onClick={() => { setMethod("b0"); void run(text, "b0"); }}>
+            <ListChecks size={14} /> Rules B0
+          </button>
+          <button className={method === "ai" ? "active" : ""} aria-pressed={method === "ai"} onClick={() => { setMethod("ai"); void run(text, "ai"); }}>
+            <Bot size={14} /> AI hybrid B4
+          </button>
         </div>
       </header>
 
@@ -59,7 +69,7 @@ export default function PlaygroundPage() {
           value={text}
           onChange={(event) => setText(event.target.value)}
           onKeyDown={(event) => {
-            if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) void run(text);
+            if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) void run(text, method);
           }}
         />
         <div className="play-bar">
@@ -70,15 +80,15 @@ export default function PlaygroundPage() {
                 className={text === example.text ? "chip active" : "chip"}
                 onClick={() => {
                   setText(example.text);
-                  void run(example.text);
+                  void run(example.text, method);
                 }}
               >
                 {example.label}
               </button>
             ))}
           </div>
-          <button className="btn btn-primary" disabled={running || !text.trim()} onClick={() => void run(text)}>
-            <Play size={14} /> Extract
+          <button className="btn btn-primary" disabled={running || !text.trim()} onClick={() => void run(text, method)}>
+            <Play size={14} /> {running ? (method === "ai" ? "Asking the AI…" : "Extracting…") : "Extract"}
           </button>
         </div>
       </div>

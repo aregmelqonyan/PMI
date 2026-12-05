@@ -1,0 +1,3348 @@
+[
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 96,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The battery subsystem shall support operation for at least 120 minutes under nominal conditions."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "support operation",
+      "component": "battery subsystem",
+      "condition": "under nominal conditions",
+      "constraints": [
+       {
+        "condition": "under nominal conditions",
+        "end_char": 70,
+        "operator": ">=",
+        "parameter": "duration",
+        "start_char": 50,
+        "surface_text": "at least 120 minutes",
+        "tolerance": null,
+        "unit": "min",
+        "value": 120.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 96,
+       "page": null,
+       "quoted_text": "The battery subsystem shall support operation for at least 120 minutes under nominal conditions.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "condition:trailing clause",
+       "operator:at least → >="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–96.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The battery subsystem shall support operation for at least 120 minutes under nominal conditions."
+  },
+  "text": "The battery subsystem shall support operation for at least 120 minutes under nominal conditions."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 94,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "During continuous discharge, the battery-case temperature shall not exceed 60 degrees Celsius."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "battery-case temperature",
+      "component": "battery-case",
+      "condition": "During continuous discharge",
+      "constraints": [
+       {
+        "condition": "During continuous discharge",
+        "end_char": 93,
+        "operator": "<=",
+        "parameter": "temperature",
+        "start_char": 64,
+        "surface_text": "not exceed 60 degrees Celsius",
+        "tolerance": null,
+        "unit": "degC",
+        "value": 60.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 94,
+       "page": null,
+       "quoted_text": "During continuous discharge, the battery-case temperature shall not exceed 60 degrees Celsius.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": true,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall not",
+       "condition:leading clause",
+       "polarity:not + exceed → <="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–94.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "During continuous discharge, the battery-case temperature shall not exceed 60 degrees Celsius."
+  },
+  "text": "During continuous discharge, the battery-case temperature shall not exceed 60 degrees Celsius."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 77,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The battery case temperature shall exceed 60 degrees Celsius before charging."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "battery case temperature",
+      "component": "battery case",
+      "condition": "before charging",
+      "constraints": [
+       {
+        "condition": "before charging",
+        "end_char": 60,
+        "operator": ">",
+        "parameter": "temperature",
+        "start_char": 35,
+        "surface_text": "exceed 60 degrees Celsius",
+        "tolerance": null,
+        "unit": "degC",
+        "value": 60.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 77,
+       "page": null,
+       "quoted_text": "The battery case temperature shall exceed 60 degrees Celsius before charging.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "condition:trailing clause",
+       "operator:exceed → >"
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–77.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The battery case temperature shall exceed 60 degrees Celsius before charging."
+  },
+  "text": "The battery case temperature shall exceed 60 degrees Celsius before charging."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 100,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The program shall limit electrical current through the crewmember to ≤ (less than or equal to) 2 mA."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "limit electrical current through the crewmember",
+      "component": "program",
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 99,
+        "operator": "<=",
+        "parameter": "current",
+        "start_char": 69,
+        "surface_text": "≤ (less than or equal to) 2 mA",
+        "tolerance": null,
+        "unit": "mA",
+        "value": 2.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 100,
+       "page": null,
+       "quoted_text": "The program shall limit electrical current through the crewmember to ≤ (less than or equal to) 2 mA.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "operator:≤ → <="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–100.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The program shall limit electrical current through the crewmember to ≤ (less than or equal to) 2 mA."
+  },
+  "text": "The program shall limit electrical current through the crewmember to ≤ (less than or equal to) 2 mA."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": false,
+     "document_id": "playground",
+     "end_char": 44,
+     "modality": "recommended",
+     "page": null,
+     "reason": "Recommendation, not a binding requirement",
+     "record_ids": [],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The battery subsystem should be lightweight."
+    }
+   ],
+   "records": [],
+   "source": "The battery subsystem should be lightweight."
+  },
+  "text": "The battery subsystem should be lightweight."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 29,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Implicit limit pattern",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "Maximum allowable load: 150 N"
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "allowable load",
+      "component": null,
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 29,
+        "operator": "<=",
+        "parameter": "force",
+        "start_char": 0,
+        "surface_text": "Maximum allowable load: 150 N",
+        "tolerance": null,
+        "unit": "N",
+        "value": 150.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 29,
+       "page": null,
+       "quoted_text": "Maximum allowable load: 150 N",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [
+       "implicit_requirement"
+      ],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "implicit:maximum … : value",
+       "operator:maximum→<="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–29.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No modal verb, inferred from a limit pattern.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "warn"
+       }
+      ],
+      "overall": "warn",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "Maximum allowable load: 150 N"
+  },
+  "text": "Maximum allowable load: 150 N"
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 31,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Implicit limit pattern",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "Minimum wall thickness = 2.5 mm"
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "wall thickness",
+      "component": null,
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 31,
+        "operator": ">=",
+        "parameter": "length",
+        "start_char": 0,
+        "surface_text": "Minimum wall thickness = 2.5 mm",
+        "tolerance": null,
+        "unit": "mm",
+        "value": 2.5
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 31,
+       "page": null,
+       "quoted_text": "Minimum wall thickness = 2.5 mm",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [
+       "implicit_requirement"
+      ],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "implicit:minimum … : value",
+       "operator:minimum→>="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–31.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No modal verb, inferred from a limit pattern.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "warn"
+       }
+      ],
+      "overall": "warn",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "Minimum wall thickness = 2.5 mm"
+  },
+  "text": "Minimum wall thickness = 2.5 mm"
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 45,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The pump shall deliver no less than 12 L/min."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "deliver",
+      "component": "pump",
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 44,
+        "operator": ">=",
+        "parameter": "flow_rate",
+        "start_char": 23,
+        "surface_text": "no less than 12 L/min",
+        "tolerance": null,
+        "unit": "L/min",
+        "value": 12.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 45,
+       "page": null,
+       "quoted_text": "The pump shall deliver no less than 12 L/min.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "polarity:no + less than → >="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–45.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The pump shall deliver no less than 12 L/min."
+  },
+  "text": "The pump shall deliver no less than 12 L/min."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 43,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The pump mass shall be no more than 3.2 kg."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "pump mass",
+      "component": "pump",
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 42,
+        "operator": "<=",
+        "parameter": "mass",
+        "start_char": 23,
+        "surface_text": "no more than 3.2 kg",
+        "tolerance": null,
+        "unit": "kg",
+        "value": 3.2
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 43,
+       "page": null,
+       "quoted_text": "The pump mass shall be no more than 3.2 kg.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "polarity:no + more than → <="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–43.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The pump mass shall be no more than 3.2 kg."
+  },
+  "text": "The pump mass shall be no more than 3.2 kg."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 47,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The output voltage shall not be less than 24 V."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "output voltage",
+      "component": "output",
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 46,
+        "operator": ">=",
+        "parameter": "voltage",
+        "start_char": 25,
+        "surface_text": "not be less than 24 V",
+        "tolerance": null,
+        "unit": "V",
+        "value": 24.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 47,
+       "page": null,
+       "quoted_text": "The output voltage shall not be less than 24 V.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": true,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall not",
+       "polarity:not + less than → >="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–47.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The output voltage shall not be less than 24 V."
+  },
+  "text": "The output voltage shall not be less than 24 V."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 50,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The output voltage shall not be greater than 32 V."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "output voltage",
+      "component": "output",
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 49,
+        "operator": "<=",
+        "parameter": "voltage",
+        "start_char": 25,
+        "surface_text": "not be greater than 32 V",
+        "tolerance": null,
+        "unit": "V",
+        "value": 32.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 50,
+       "page": null,
+       "quoted_text": "The output voltage shall not be greater than 32 V.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": true,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall not",
+       "polarity:not + greater than → <="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–50.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The output voltage shall not be greater than 32 V."
+  },
+  "text": "The output voltage shall not be greater than 32 V."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 46,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The cabin pressure must not fall below 70 kPa."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "cabin pressure",
+      "component": "cabin",
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 45,
+        "operator": ">=",
+        "parameter": "pressure",
+        "start_char": 24,
+        "surface_text": "not fall below 70 kPa",
+        "tolerance": null,
+        "unit": "kPa",
+        "value": 70.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 46,
+       "page": null,
+       "quoted_text": "The cabin pressure must not fall below 70 kPa.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": true,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:must not",
+       "polarity:not + below → >="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–46.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The cabin pressure must not fall below 70 kPa."
+  },
+  "text": "The cabin pressure must not fall below 70 kPa."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 45,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The signal latency shall be less than 200 ms."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "signal latency",
+      "component": "signal",
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 44,
+        "operator": "<",
+        "parameter": "duration",
+        "start_char": 28,
+        "surface_text": "less than 200 ms",
+        "tolerance": null,
+        "unit": "ms",
+        "value": 200.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 45,
+       "page": null,
+       "quoted_text": "The signal latency shall be less than 200 ms.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "operator:less than → <"
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–45.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The signal latency shall be less than 200 ms."
+  },
+  "text": "The signal latency shall be less than 200 ms."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 61,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The controller shall respond within 5 seconds after power-on."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "respond",
+      "component": "controller",
+      "condition": "after power-on",
+      "constraints": [
+       {
+        "condition": "after power-on",
+        "end_char": 45,
+        "operator": "<=",
+        "parameter": "duration",
+        "start_char": 29,
+        "surface_text": "within 5 seconds",
+        "tolerance": null,
+        "unit": "s",
+        "value": 5.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 61,
+       "page": null,
+       "quoted_text": "The controller shall respond within 5 seconds after power-on.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "condition:trailing clause",
+       "operator:within → <="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–61.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The controller shall respond within 5 seconds after power-on."
+  },
+  "text": "The controller shall respond within 5 seconds after power-on."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 48,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The unit shall operate between -40 °C and 85 °C."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "operate",
+      "component": "unit",
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 47,
+        "operator": ">=",
+        "parameter": "temperature",
+        "start_char": 23,
+        "surface_text": "between -40 °C and 85 °C",
+        "tolerance": null,
+        "unit": "degC",
+        "value": -40.0
+       },
+       {
+        "condition": null,
+        "end_char": 47,
+        "operator": "<=",
+        "parameter": "temperature",
+        "start_char": 23,
+        "surface_text": "between -40 °C and 85 °C",
+        "tolerance": null,
+        "unit": "degC",
+        "value": 85.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 48,
+       "page": null,
+       "quoted_text": "The unit shall operate between -40 °C and 85 °C.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "constraint:between → two bounds"
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–48.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The unit shall operate between -40 °C and 85 °C."
+  },
+  "text": "The unit shall operate between -40 °C and 85 °C."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 41,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The unit shall operate from 18 V to 36 V."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "operate",
+      "component": "unit",
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 40,
+        "operator": ">=",
+        "parameter": "voltage",
+        "start_char": 23,
+        "surface_text": "from 18 V to 36 V",
+        "tolerance": null,
+        "unit": "V",
+        "value": 18.0
+       },
+       {
+        "condition": null,
+        "end_char": 40,
+        "operator": "<=",
+        "parameter": "voltage",
+        "start_char": 23,
+        "surface_text": "from 18 V to 36 V",
+        "tolerance": null,
+        "unit": "V",
+        "value": 36.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 41,
+       "page": null,
+       "quoted_text": "The unit shall operate from 18 V to 36 V.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "constraint:between → two bounds"
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–41.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The unit shall operate from 18 V to 36 V."
+  },
+  "text": "The unit shall operate from 18 V to 36 V."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 36,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The bus voltage shall be 28 V ± 2 V."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "bus voltage",
+      "component": "bus",
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 35,
+        "operator": "=",
+        "parameter": "voltage",
+        "start_char": 25,
+        "surface_text": "28 V ± 2 V",
+        "tolerance": 2.0,
+        "unit": "V",
+        "value": 28.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 36,
+       "page": null,
+       "quoted_text": "The bus voltage shall be 28 V ± 2 V.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "interface",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "constraint:tolerance ±"
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–36.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The bus voltage shall be 28 V ± 2 V."
+  },
+  "text": "The bus voltage shall be 28 V ± 2 V."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 40,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The reference frequency shall be 400 Hz."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "reference frequency",
+      "component": "reference",
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 39,
+        "operator": "=",
+        "parameter": "frequency",
+        "start_char": 30,
+        "surface_text": "be 400 Hz",
+        "tolerance": null,
+        "unit": "Hz",
+        "value": 400.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 40,
+       "page": null,
+       "quoted_text": "The reference frequency shall be 400 Hz.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "operator:be <value> → ="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–40.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The reference frequency shall be 400 Hz."
+  },
+  "text": "The reference frequency shall be 400 Hz."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 58,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The tank shall withstand a pressure of at least 1,500 psi."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "withstand a pressure",
+      "component": "tank",
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 57,
+        "operator": ">=",
+        "parameter": "pressure",
+        "start_char": 39,
+        "surface_text": "at least 1,500 psi",
+        "tolerance": null,
+        "unit": "psi",
+        "value": 1500.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 58,
+       "page": null,
+       "quoted_text": "The tank shall withstand a pressure of at least 1,500 psi.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "operator:at least → >="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–58.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The tank shall withstand a pressure of at least 1,500 psi."
+  },
+  "text": "The tank shall withstand a pressure of at least 1,500 psi."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 43,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The insulation resistance shall be ≥ 10 MΩ."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "insulation resistance",
+      "component": "insulation",
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 42,
+        "operator": ">=",
+        "parameter": "resistance",
+        "start_char": 35,
+        "surface_text": "≥ 10 MΩ",
+        "tolerance": null,
+        "unit": "Mohm",
+        "value": 10.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 43,
+       "page": null,
+       "quoted_text": "The insulation resistance shall be ≥ 10 MΩ.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "operator:≥ → >="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–43.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The insulation resistance shall be ≥ 10 MΩ."
+  },
+  "text": "The insulation resistance shall be ≥ 10 MΩ."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 36,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The leakage current shall be ≤ 5 mA."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "leakage current",
+      "component": "leakage",
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 35,
+        "operator": "<=",
+        "parameter": "current",
+        "start_char": 29,
+        "surface_text": "≤ 5 mA",
+        "tolerance": null,
+        "unit": "mA",
+        "value": 5.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 36,
+       "page": null,
+       "quoted_text": "The leakage current shall be ≤ 5 mA.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "operator:≤ → <="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–36.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The leakage current shall be ≤ 5 mA."
+  },
+  "text": "The leakage current shall be ≤ 5 mA."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 64,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The sound level shall not exceed 65 dBA during normal operation."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "sound level",
+      "component": "sound",
+      "condition": "during normal operation",
+      "constraints": [
+       {
+        "condition": "during normal operation",
+        "end_char": 39,
+        "operator": "<=",
+        "parameter": "sound_level",
+        "start_char": 22,
+        "surface_text": "not exceed 65 dBA",
+        "tolerance": null,
+        "unit": "dBA",
+        "value": 65.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 64,
+       "page": null,
+       "quoted_text": "The sound level shall not exceed 65 dBA during normal operation.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": true,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall not",
+       "condition:trailing clause",
+       "polarity:not + exceed → <="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–64.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The sound level shall not exceed 65 dBA during normal operation."
+  },
+  "text": "The sound level shall not exceed 65 dBA during normal operation."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 67,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "When the vehicle is at a pressure of 10 kPa, the valve shall close."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "close",
+      "component": "valve",
+      "condition": "When the vehicle is at a pressure of 10 kPa",
+      "constraints": [],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 67,
+       "page": null,
+       "quoted_text": "When the vehicle is at a pressure of 10 kPa, the valve shall close.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "functional",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "condition:leading clause"
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–67.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "This record states no numeric limit.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "When the vehicle is at a pressure of 10 kPa, the valve shall close."
+  },
+  "text": "When the vehicle is at a pressure of 10 kPa, the valve shall close."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 44,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The valve shall close under a load of 150 N."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "close",
+      "component": "valve",
+      "condition": "under a load of 150 N",
+      "constraints": [],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 44,
+       "page": null,
+       "quoted_text": "The valve shall close under a load of 150 N.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "functional",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "condition:trailing clause"
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–44.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "This record states no numeric limit.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The valve shall close under a load of 150 N."
+  },
+  "text": "The valve shall close under a load of 150 N."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 57,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The system shall not store crew medical data unencrypted."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "store crew medical data unencrypted",
+      "component": "system",
+      "condition": null,
+      "constraints": [],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 57,
+       "page": null,
+       "quoted_text": "The system shall not store crew medical data unencrypted.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": true,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "functional",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall not"
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–57.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "This record states no numeric limit.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The system shall not store crew medical data unencrypted."
+  },
+  "text": "The system shall not store crew medical data unencrypted."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 81,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001",
+      "req_playground_002"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The relay shall open within 50 ms, and the indicator shall illuminate within 2 s."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "open",
+      "component": "relay",
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 33,
+        "operator": "<=",
+        "parameter": "duration",
+        "start_char": 21,
+        "surface_text": "within 50 ms",
+        "tolerance": null,
+        "unit": "ms",
+        "value": 50.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 33,
+       "page": null,
+       "quoted_text": "The relay shall open within 50 ms",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "operator:within → <="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–33.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    },
+    {
+     "record": {
+      "action_or_state": "illuminate",
+      "component": "indicator",
+      "condition": null,
+      "constraints": [
+       {
+        "condition": null,
+        "end_char": 80,
+        "operator": "<=",
+        "parameter": "duration",
+        "start_char": 70,
+        "surface_text": "within 2 s",
+        "tolerance": null,
+        "unit": "s",
+        "value": 2.0
+       }
+      ],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 81,
+       "page": null,
+       "quoted_text": "the indicator shall illuminate within 2 s.",
+       "rects": [],
+       "section": null,
+       "start_char": 39
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_002",
+      "requirement_type": "performance",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "operator:within → <="
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 39–81.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "Each value, unit and operator agrees with its quoted words.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The relay shall open within 50 ms, and the indicator shall illuminate within 2 s."
+  },
+  "text": "The relay shall open within 50 ms, and the indicator shall illuminate within 2 s."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 59,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001",
+      "req_playground_002"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The hatch shall open manually and shall lock automatically."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "open manually",
+      "component": "hatch",
+      "condition": null,
+      "constraints": [],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 29,
+       "page": null,
+       "quoted_text": "The hatch shall open manually",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "functional",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall"
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–29.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "This record states no numeric limit.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    },
+    {
+     "record": {
+      "action_or_state": "lock automatically",
+      "component": "hatch",
+      "condition": null,
+      "constraints": [],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 59,
+       "page": null,
+       "quoted_text": "shall lock automatically.",
+       "rects": [],
+       "section": null,
+       "start_char": 34
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [
+       "inherited_subject"
+      ],
+      "requirement_id": "req_playground_002",
+      "requirement_type": "functional",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:shall",
+       "subject:inherited from previous clause"
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 34–59.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "This record states no numeric limit.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "Subject inherited from an earlier clause.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "warn"
+       }
+      ],
+      "overall": "warn",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The hatch shall open manually and shall lock automatically."
+  },
+  "text": "The hatch shall open manually and shall lock automatically."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": true,
+     "document_id": "playground",
+     "end_char": 54,
+     "modality": "mandatory",
+     "page": null,
+     "reason": "Mandatory modal cue",
+     "record_ids": [
+      "req_playground_001"
+     ],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The operator is required to confirm the abort command."
+    }
+   ],
+   "records": [
+    {
+     "record": {
+      "action_or_state": "confirm the abort command",
+      "component": "operator",
+      "condition": null,
+      "constraints": [],
+      "document_id": "playground",
+      "evidence": {
+       "block_id": "b001",
+       "end_char": 54,
+       "page": null,
+       "quoted_text": "The operator is required to confirm the abort command.",
+       "rects": [],
+       "section": null,
+       "start_char": 0
+      },
+      "exception": null,
+      "is_requirement": true,
+      "method": "B0-rules@0.1.0",
+      "modality": "mandatory",
+      "negated": false,
+      "quality_flags": [],
+      "requirement_id": "req_playground_001",
+      "requirement_type": "functional",
+      "source_label": null,
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "span_id": "playground:p00:b001:0001",
+      "trace": [
+       "modal:is required to"
+      ]
+     },
+     "validation": {
+      "checks": [
+       {
+        "detail": "All fields have the expected types and allowed values.",
+        "id": "schema",
+        "label": "Schema",
+        "status": "pass"
+       },
+       {
+        "detail": "The quote is identical to source characters 0–54.",
+        "id": "span",
+        "label": "Exact source span",
+        "status": "pass"
+       },
+       {
+        "detail": "Every text field appears in the quoted source.",
+        "id": "grounding",
+        "label": "Fields worded as in source",
+        "status": "pass"
+       },
+       {
+        "detail": "This record states no numeric limit.",
+        "id": "constraints",
+        "label": "Value, unit and operator",
+        "status": "pass"
+       },
+       {
+        "detail": "No ambiguity patterns were found.",
+        "id": "quality",
+        "label": "Expert attention",
+        "status": "pass"
+       }
+      ],
+      "overall": "pass",
+      "schema_status": "valid",
+      "source_alignment_status": "verified"
+     }
+    }
+   ],
+   "source": "The operator is required to confirm the abort command."
+  },
+  "text": "The operator is required to confirm the abort command."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": false,
+     "document_id": "playground",
+     "end_char": 72,
+     "modality": "informational",
+     "page": null,
+     "reason": "Defines or mentions a modal verb",
+     "record_ids": [],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The word shall is used in this document to denote a binding requirement."
+    }
+   ],
+   "records": [],
+   "source": "The word shall is used in this document to denote a binding requirement."
+  },
+  "text": "The word shall is used in this document to denote a binding requirement."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": false,
+     "document_id": "playground",
+     "end_char": 72,
+     "modality": "informational",
+     "page": null,
+     "reason": "Defines or mentions a modal verb",
+     "record_ids": [],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "Requirements are indicated by the term \"shall\" throughout this standard."
+    }
+   ],
+   "records": [],
+   "source": "Requirements are indicated by the term \"shall\" throughout this standard."
+  },
+  "text": "Requirements are indicated by the term \"shall\" throughout this standard."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": false,
+     "document_id": "playground",
+     "end_char": 62,
+     "modality": "informational",
+     "page": null,
+     "reason": "Note or rationale text",
+     "record_ids": [],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "Note: The contractor shall retain these records for reference."
+    }
+   ],
+   "records": [],
+   "source": "Note: The contractor shall retain these records for reference."
+  },
+  "text": "Note: The contractor shall retain these records for reference."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": false,
+     "document_id": "playground",
+     "end_char": 64,
+     "modality": "informational",
+     "page": null,
+     "reason": "Note or rationale text",
+     "record_ids": [],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "Rationale: Crew must be able to reach the panel in an emergency."
+    }
+   ],
+   "records": [],
+   "source": "Rationale: Crew must be able to reach the panel in an emergency."
+  },
+  "text": "Rationale: Crew must be able to reach the panel in an emergency."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": false,
+     "document_id": "playground",
+     "end_char": 55,
+     "modality": "informational",
+     "page": null,
+     "reason": "Illustrative example",
+     "record_ids": [],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "For example, a controller must handle 10 ms interrupts."
+    }
+   ],
+   "records": [],
+   "source": "For example, a controller must handle 10 ms interrupts."
+  },
+  "text": "For example, a controller must handle 10 ms interrupts."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": false,
+     "document_id": "playground",
+     "end_char": 42,
+     "modality": "permitted",
+     "page": null,
+     "reason": "Permission, not a binding requirement",
+     "record_ids": [],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "The team may replace modules in the field."
+    }
+   ],
+   "records": [],
+   "source": "The team may replace modules in the field."
+  },
+  "text": "The team may replace modules in the field."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": false,
+     "document_id": "playground",
+     "end_char": 56,
+     "modality": "informational",
+     "page": null,
+     "reason": "No requirement cue",
+     "record_ids": [],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "This section describes the thermal control architecture."
+    }
+   ],
+   "records": [],
+   "source": "This section describes the thermal control architecture."
+  },
+  "text": "This section describes the thermal control architecture."
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": false,
+     "document_id": "playground",
+     "end_char": 24,
+     "modality": "informational",
+     "page": null,
+     "reason": "Section heading",
+     "record_ids": [],
+     "rects": [],
+     "section": "4.2 Thermal Requirements",
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "4.2 Thermal Requirements"
+    }
+   ],
+   "records": [],
+   "source": "4.2 Thermal Requirements"
+  },
+  "text": "4.2 Thermal Requirements"
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": false,
+     "document_id": "playground",
+     "end_char": 35,
+     "modality": "informational",
+     "page": null,
+     "reason": "No requirement cue",
+     "record_ids": [],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "4.2 Thermal Requirements .........."
+    },
+    {
+     "block_id": "b001",
+     "detected": false,
+     "document_id": "playground",
+     "end_char": 38,
+     "modality": "informational",
+     "page": null,
+     "reason": "No requirement cue",
+     "record_ids": [],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0002",
+     "start_char": 36,
+     "text": "17"
+    }
+   ],
+   "records": [],
+   "source": "4.2 Thermal Requirements .......... 17"
+  },
+  "text": "4.2 Thermal Requirements .......... 17"
+ },
+ {
+  "output": {
+   "passages": [
+    {
+     "block_id": "b001",
+     "detected": false,
+     "document_id": "playground",
+     "end_char": 60,
+     "modality": "recommended",
+     "page": null,
+     "reason": "Recommendation, not a binding requirement",
+     "record_ids": [],
+     "rects": [],
+     "section": null,
+     "span_id": "playground:p00:b001:0001",
+     "start_char": 0,
+     "text": "Should the pressure drop, an alarm is displayed to the crew."
+    }
+   ],
+   "records": [],
+   "source": "Should the pressure drop, an alarm is displayed to the crew."
+  },
+  "text": "Should the pressure drop, an alarm is displayed to the crew."
+ }
+]
