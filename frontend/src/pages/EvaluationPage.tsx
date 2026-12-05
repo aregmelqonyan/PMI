@@ -51,6 +51,7 @@ export default function EvaluationPage() {
     <div className="page">
       <header className="page-head">
         <div>
+          <span className="eyebrow">Results</span>
           <h1>Evaluation</h1>
           <p>Every number comes from labels and decisions stored in this workspace. Nothing is estimated or pre-filled.</p>
         </div>
@@ -73,13 +74,24 @@ export default function EvaluationPage() {
         </div>
       )}
 
-      {data?.agreement && <AgreementSection agreement={data.agreement} />}
-      <ManifestSection />
-      {data?.by_partition && <SplitSection data={data.by_partition} />}
-      {data?.llm && <LlmSection llm={data.llm} />}
-      {data?.learned && <LearnedSection learned={data.learned} />}
+      <nav className="page-nav" aria-label="On this page">
+        <a href="#by-split">Rules B0 by split</a>
+        <a href="#learned">Learned detectors</a>
+        <a href="#llm">LLM and hybrid</a>
+        <a href="#agreement">Annotation agreement</a>
+        <a href="#split">Document split</a>
+        <a href="#detection">Detection details</a>
+        <a href="#review">Expert review</a>
+        <a href="#regression">Regression check</a>
+      </nav>
 
-      <section className="section">
+      <div id="by-split" className="anchor">{data?.by_partition && <SplitSection data={data.by_partition} />}</div>
+      <div id="learned" className="anchor">{data?.learned && <LearnedSection learned={data.learned} />}</div>
+      <div id="llm" className="anchor">{data?.llm && <LlmSection llm={data.llm} />}</div>
+      <div id="agreement" className="anchor">{data?.agreement && <AgreementSection agreement={data.agreement} />}</div>
+      <div id="split" className="anchor"><ManifestSection /></div>
+
+      <section className="section" id="detection">
         <h2>Requirement detection · rules B0</h2>
         {detection && detection.labeled === 0 ? (
           <EmptyState icon={<Tags size={22} />} title="No labeled passages in this view">
@@ -143,7 +155,7 @@ export default function EvaluationPage() {
       </section>
 
       {review && (
-        <section className="section">
+        <section className="section" id="review">
           <h2>Expert review</h2>
           {review.reviewed === 0 ? (
             <p className="muted">No records in this view have been reviewed yet. {review.total_records} are waiting.</p>
@@ -186,7 +198,7 @@ export default function EvaluationPage() {
         </section>
       )}
 
-      <section className="section">
+      <section className="section" id="regression">
         <div className="section-head">
           <div>
             <h2>Rule regression check</h2>
@@ -405,11 +417,12 @@ const SPLITS = [
 ] as const;
 
 /** A metric with its document-bootstrap interval, or the reason there is no number. */
-function MetricCell({ metric, missing, asPercent }: { metric: MetricValue | undefined; missing: string | null; asPercent?: boolean }) {
-  if (missing) return <td className="num muted">{missing}</td>;
+function MetricCell({ metric, missing, asPercent, evidence }: { metric: MetricValue | undefined; missing: string | null; asPercent?: boolean; evidence?: boolean }) {
+  const extra = evidence ? " col-evidence" : "";
+  if (missing) return <td className={`num muted${extra}`}>{missing}</td>;
   const show = asPercent ? percent : score;
   return (
-    <td className="num">
+    <td className={`num${extra}`}>
       {show(metric?.value ?? null)}
       <small className="ci">{metric?.ci95 ? `${show(metric.ci95[0])}–${show(metric.ci95[1])}` : "CI needs 2+ documents"}</small>
     </td>
@@ -444,13 +457,13 @@ function SplitSection({ data }: { data: ByPartition }) {
       </div>
       <table className="table compare">
         <thead>
-          <tr><th>Metric</th>{parts.map((p) => <th key={p.id} className="num">{p.label}<small className="ci">{p.m.documents} documents</small></th>)}</tr>
+          <tr><th>Metric</th>{parts.map((p) => <th key={p.id} className={`num${p.id === "test" ? " col-evidence" : ""}`}>{p.label}{p.id === "test" && <span className="evidence-tag">evidence</span>}<small className="ci">{p.m.documents} documents</small></th>)}</tr>
         </thead>
         <tbody>
           {rows.map((row) => (
             <tr key={row.label}>
               <td>{row.label}<small className="ci">{row.hint}</small></td>
-              {parts.map((p) => <MetricCell key={p.id} metric={row.pick(p.m)} missing={row.missing(p.m)} asPercent={row.pct} />)}
+              {parts.map((p) => <MetricCell key={p.id} metric={row.pick(p.m)} missing={row.missing(p.m)} asPercent={row.pct} evidence={p.id === "test"} />)}
             </tr>
           ))}
           <tr>
@@ -520,7 +533,7 @@ function LearnedSection({ learned }: { learned: LearnedComparison }) {
         <div>
           <h2>Rules vs learned detectors</h2>
           <p className="muted">
-            Every method on identical passages, real documents only, with the same metric code. B1 and B2 differ from B0 only in detection; their record fields come from B0's slot extractor.
+            Every method on identical passages, with the same metric code. B1 and B2 differ from B0 only in detection; their record fields come from B0's slot extractor.
           </p>
         </div>
       </div>
@@ -529,7 +542,7 @@ function LearnedSection({ learned }: { learned: LearnedComparison }) {
           <li key={name}>
             <strong>{METHOD_LABEL[name]}:</strong>{" "}
             {status.status === "ok" && status.model
-              ? <>{status.model.method}, trained {status.model.created_at.slice(0, 10)} on {status.model.training_passages} passages from {status.model.training_documents} Development documents. {Object.entries(status.model.settings).map(([k, v]) => `${k} ${v}`).join(", ")}. Chosen by {status.model.validation} (validation F1 {score(status.model.cv_f1)}). Manifest <code>{status.model.manifest_hash.slice(0, 16)}</code>.</>
+              ? <>{status.model.method}, trained {status.model.created_at.slice(0, 10)} on {status.model.training_passages} passages from {status.model.training_documents} train documents. {Object.entries(status.model.settings).map(([k, v]) => `${k} ${v}`).join(", ")}. Chosen by {status.model.validation} (validation F1 {score(status.model.cv_f1)}). Manifest <code>{status.model.manifest_hash.slice(0, 16)}</code>.</>
               : status.reason}
           </li>
         ))}

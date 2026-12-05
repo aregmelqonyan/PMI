@@ -482,7 +482,7 @@ export default function WorkspacePage() {
                   </label>
                   <label>Sort
                     <select value={sortBy} onChange={(e) => setSortBy(e.target.value as SortBy)}>
-                      <option value="document">Document order</option>
+                      <option value="document">Page order</option>
                       <option value="attention">Failed checks first</option>
                       <option value="status">To review first</option>
                       <option value="type">Requirement type</option>

@@ -161,8 +161,13 @@ export default function RecordDetail({ item, meta, editing, onEditing, onLocate,
         <footer className="actions">
           {failed && !reviewed && <p className="override-note">A check failed. Accepting records an expert override.</p>}
           <div className="action-row">
-            <button className="btn btn-quiet" onClick={onUndo} title="Undo the last action on this record (U)">
-              <RotateCcw size={14} /> Undo <kbd>U</kbd>
+            <button className="btn btn-primary btn-wide" disabled={status === "accepted" || status === "edited"} onClick={() => onDecide("accepted")}>
+              <Check size={15} /> {failed ? "Accept anyway" : "Accept"} <kbd>A</kbd>
+            </button>
+          </div>
+          <div className="action-row action-row-even">
+            <button className="btn" onClick={() => onEditing(true)}>
+              <Pencil size={14} /> Correct <kbd>C</kbd>
             </button>
             {reviewed ? (
               <button className="btn" onClick={() => onDecide("unreviewed")}>
@@ -173,11 +178,8 @@ export default function RecordDetail({ item, meta, editing, onEditing, onLocate,
                 <X size={15} /> Reject <kbd>R</kbd>
               </button>
             )}
-            <button className="btn" onClick={() => onEditing(true)}>
-              <Pencil size={14} /> Correct <kbd>C</kbd>
-            </button>
-            <button className="btn btn-primary" disabled={status === "accepted" || status === "edited"} onClick={() => onDecide("accepted")}>
-              <Check size={15} /> {failed ? "Accept anyway" : "Accept"} <kbd>A</kbd>
+            <button className="btn btn-quiet" onClick={onUndo} title="Undo the last action on this record (U)">
+              <RotateCcw size={14} /> Undo <kbd>U</kbd>
             </button>
           </div>
         </footer>

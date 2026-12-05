@@ -123,10 +123,13 @@ export default function DocumentsPage() {
     <div className="page">
       <header className="page-head">
         <div>
+          <span className="eyebrow">Corpus</span>
           <h1>Documents</h1>
           <p>Turn engineering PDFs into structured requirements, each one tied to the exact words it came from.</p>
         </div>
       </header>
+
+      {documents && documents.length > 0 && <CorpusStats documents={documents} />}
 
       <div
         className={`dropzone${dragging ? " dragging" : ""}`}
@@ -216,7 +219,7 @@ export default function DocumentsPage() {
                   <span className="doc-tags">
                     {document.synthetic && <span className="tag">Synthetic</span>}
                     {scanned > 0 && <span className="tag tag-warn" title={`Pages ${document.scanned_pages!.join(", ")} have no reliable text layer and were not processed.`}>{scanned} not processed (scanned)</span>}
-                    {layout > 0 && <span className="tag tag-outline" title="Pages with two columns, tables or footnotes: check the reading order.">{layout} pages to check</span>}
+                    {layout > 0 && <span className="tag tag-outline" title="Pages with two columns, tables or footnotes: check the reading order.">{layout} {layout === 1 ? "page" : "pages"} to check</span>}
                     {document.partition !== "unassigned" && <span className="tag tag-outline">{({ train: "Train", validation: "Validation", test: "Held-out test" } as Record<string, string>)[document.partition] ?? document.partition}</span>}
                   </span>
                   <span className="doc-progress">
@@ -261,6 +264,41 @@ export default function DocumentsPage() {
           }}
         />
       </section>
+    </div>
+  );
+}
+
+/** At-a-glance totals for the corpus: documents, passages, review progress and labels. */
+function CorpusStats({ documents }: { documents: DocumentItem[] }) {
+  const sum = (pick: (d: DocumentItem) => number) => documents.reduce((total, d) => total + pick(d), 0);
+  const pages = sum((d) => d.pages.length);
+  const passages = sum((d) => d.passages.total);
+  const labeled = sum((d) => d.passages.labeled);
+  const records = sum((d) => d.records.total);
+  const reviewed = sum((d) => d.records.reviewed);
+  const share = (part: number, whole: number) => (whole ? `${Math.round((part / whole) * 100)}%` : "—");
+  return (
+    <div className="stats" aria-label="Corpus summary">
+      <div className="stat">
+        <span className="stat-label">Documents</span>
+        <span className="stat-value">{documents.length}</span>
+        <span className="stat-sub">{pages} pages</span>
+      </div>
+      <div className="stat">
+        <span className="stat-label">Passages</span>
+        <span className="stat-value">{passages}</span>
+        <span className="stat-sub">{labeled} labeled ({share(labeled, passages)})</span>
+      </div>
+      <div className="stat">
+        <span className="stat-label">Records reviewed</span>
+        <span className="stat-value">{share(reviewed, records)}</span>
+        <span className="stat-sub">{reviewed} of {records} records</span>
+      </div>
+      <div className="stat">
+        <span className="stat-label">Split</span>
+        <span className="stat-value">{documents.filter((d) => d.partition !== "unassigned").length}</span>
+        <span className="stat-sub">documents in train / validation / test</span>
+      </div>
     </div>
   );
 }

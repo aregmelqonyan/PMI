@@ -48,6 +48,7 @@ export default function PlaygroundPage() {
     <div className="page page-narrow">
       <header className="page-head">
         <div>
+          <span className="eyebrow">Playground</span>
           <h1>Try a sentence</h1>
           <p>Compare how the rules and the AI read any wording. Both go through the same source checks. Nothing is saved.</p>
         </div>

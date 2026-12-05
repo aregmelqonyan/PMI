@@ -1,6 +1,6 @@
 import { AlertTriangle, FileStack, FlaskConical, Gauge, Layers3, RefreshCw } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Link, NavLink, Navigate, Route, Routes } from "react-router-dom";
+import { Link, NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { api, connection } from "./api";
 import { loadReviewer, saveReviewer } from "./format";
 import DocumentsPage from "./pages/DocumentsPage";
@@ -80,10 +80,16 @@ const NAV = [
 
 export default function App() {
   const [reviewer, setReviewer] = useState(loadReviewer);
+  const [version, setVersion] = useState<string | null>(null);
+  // The review screen needs the width for the page, the list and the record: the sidebar shrinks to icons there.
+  const compact = /^\/documents\/[^/]+/.test(useLocation().pathname);
+  useEffect(() => {
+    api.health().then((health) => setVersion(health.version), () => undefined);
+  }, []);
   return (
     <Provider reviewer={reviewer.trim() || "reviewer"}>
       {(toast) => (
-        <div className="shell">
+        <div className={`shell${compact ? " compact" : ""}`}>
           <aside className="rail">
             <div className="brand">
               <span className="brand-mark" aria-hidden>
@@ -94,14 +100,18 @@ export default function App() {
                 <div className="brand-sub">Interim pilot</div>
               </div>
             </div>
-            <nav>
+            <span className="nav-label">Workspace</span>
+            <nav aria-label="Main">
               {NAV.map(({ to, label, icon: Icon }) => (
-                <NavLink key={to} to={to} className={({ isActive }) => `nav-item${isActive ? " active" : ""}`}>
+                <NavLink key={to} to={to} title={label} className={({ isActive }) => `nav-item${isActive ? " active" : ""}`}>
                   <Icon size={17} />
-                  <span>{label}</span>
+                  <span className="nav-text">{label}</span>
                 </NavLink>
               ))}
             </nav>
+            <span className="rail-avatar" title={`Reviewer: ${reviewer.trim() || "reviewer"} (change it on the Documents page)`} aria-hidden>
+              {(reviewer.trim() || "R").slice(0, 2).toUpperCase()}
+            </span>
             <div className="rail-foot">
               <label className="reviewer">
                 <span>Reviewer</span>
@@ -115,6 +125,7 @@ export default function App() {
                 />
               </label>
               <p>Research prototype. Every record needs approval from a qualified engineer.</p>
+              {version && <span className="rail-version">EngiReq-AI v{version}</span>}
             </div>
           </aside>
           <main className="content">
