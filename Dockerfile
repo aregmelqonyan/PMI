@@ -16,4 +16,5 @@ COPY --from=frontend /app/frontend/dist /app/frontend/dist
 
 # Render supplies PORT at runtime.
 EXPOSE 8000
-CMD ["sh", "-c", "exec uvicorn engireq.api:app --host 0.0.0.0 --port ${PORT:-8000}"]
+# The app writes its own structured JSON log; uvicorn's access log (client addresses, full paths) is switched off.
+CMD ["sh", "-c", "exec uvicorn engireq.api:app --host 0.0.0.0 --port ${PORT:-8000} --no-access-log"]

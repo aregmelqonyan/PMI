@@ -5,4 +5,16 @@ services:
     plan: free
     branch: main
     autoDeploy: true
-    healthCheckPath: /api/meta
+    healthCheckPath: /api/health
+    envVars:
+      # Render asks for the key when the Blueprint is created. It is never stored in git.
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: ENGIREQ_LLM_MODEL
+        value: deepseek/deepseek-v4.1-flash
+      # The free plan has no persistent disk: the UI warns and offers backup/restore. Set "persistent" with a disk.
+      - key: ENGIREQ_STORAGE
+        value: ephemeral
+      # Render's proxy sets X-Forwarded-For; rate limits use its first address.
+      - key: ENGIREQ_TRUST_PROXY
+        value: "true"

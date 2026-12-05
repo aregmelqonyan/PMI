@@ -14,4 +14,4 @@ fi
 
 echo "EngiReq-AI is running at http://127.0.0.1:8000 (Ctrl+C to stop)"
 cd backend
-exec .venv/bin/python -m uvicorn engireq.api:app --host 127.0.0.1 --port 8000
+exec .venv/bin/python -m uvicorn engireq.api:app --host 127.0.0.1 --port 8000 --no-access-log
