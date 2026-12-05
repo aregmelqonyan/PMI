@@ -8,3 +8,4 @@ frontend/dist
 **/.pytest_cache
 .DS_Store
 **/.env
+backend/demo-data

@@ -50,3 +50,18 @@ def storage_mode() -> str:
     if mode in ("persistent", "ephemeral"):
         return mode
     return "ephemeral" if os.environ.get("RENDER") else "persistent"
+
+
+# --- demo mode -----------------------------------------------------------------------------------
+# A generated, fully synthetic demo corpus (backend/demo/build_demo.py) may be split and used for training only in
+# demo mode, and demo mode refuses to run on the real data folder. Everything it shows is labelled as demo data.
+DEMO = os.environ.get("ENGIREQ_DEMO", "").lower() in ("1", "true", "yes")
+DEMO_LABEL = "DEMO: synthetic data generated for demonstration; numbers show the software working, not research results"
+
+
+def check_demo_data_dir(data_dir: os.PathLike[str], default_dir: os.PathLike[str]) -> None:
+    """Refuse demo mode on the real data folder, so demo and research data can never mix."""
+    from pathlib import Path
+
+    if DEMO and Path(data_dir).resolve() == Path(default_dir).resolve():
+        raise RuntimeError("ENGIREQ_DEMO is set but ENGIREQ_DATA_DIR is the real data folder. Use ./run-demo.sh (backend/demo-data).")

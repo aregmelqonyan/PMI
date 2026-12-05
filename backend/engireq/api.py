@@ -36,6 +36,7 @@ Method = Literal["b0", "ai"]
 llm.load_env_file(Path(__file__).resolve().parents[1] / ".env")
 
 logs.setup()
+config.check_demo_data_dir(store.DATA_DIR, store.DEFAULT_DATA_DIR)
 app = FastAPI(title="EngiReq-AI pilot", version=__version__)
 store.init()
 _STARTED = time.monotonic()
@@ -78,7 +79,15 @@ def health() -> JSONResponse:
             db.execute("SELECT 1").fetchone()
     except Exception:
         return JSONResponse({"status": "error", "version": __version__}, status_code=503)
-    return JSONResponse({"status": "ok", "version": __version__, "storage": config.storage_mode(), "uptime_s": int(time.monotonic() - _STARTED)})
+    return JSONResponse(
+        {
+            "status": "ok",
+            "version": __version__,
+            "storage": config.storage_mode(),
+            "uptime_s": int(time.monotonic() - _STARTED),
+            "demo": config.DEMO,
+        }
+    )
 
 
 def _document_or_404(document_id: str) -> dict[str, Any]:
@@ -102,6 +111,7 @@ def meta() -> dict[str, Any]:
         "method": BASELINE_VERSION,
         "version": __version__,
         "storage": config.storage_mode(),
+        "demo": config.DEMO,
         "limits": {"upload_mb": config.MAX_UPLOAD_MB, "restore_mb": config.MAX_RESTORE_MB},
         "units": known_canonical_units(),
         "flags": FLAG_TEXT,
@@ -574,6 +584,7 @@ def export(
             "validation": row["validation"]["overall"],
             "evidence_check": "passed" if _evidence_passed(row) else FAILED_MARK,
             "tool_version": __version__,
+            **({"data_origin": config.DEMO_LABEL} if config.DEMO else {}),
         }
 
     if format == "jsonl":

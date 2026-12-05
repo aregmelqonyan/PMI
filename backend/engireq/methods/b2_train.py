@@ -26,6 +26,7 @@ import torch
 import transformers
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
 
+from .. import config
 from ..metrics import prf
 from .b1_tfidf import fingerprint
 from .b2_distilbert import (
@@ -229,6 +230,7 @@ def train(
 
     run_config = {
         "method": METHOD_VERSION,
+        "demo": config.DEMO,
         "seed": SEED,
         "backbone": {"name": backbone.name, "requested_revision": backbone.revision, "resolved_revision": backbone.resolved_revision},
         "hyperparameters": hp,

@@ -72,14 +72,14 @@ def _split_set(partition: str, include_synthetic: bool) -> list[LabeledPassage]:
     return [p for p in passages if include_synthetic or not p.synthetic]
 
 
-def training_set(include_synthetic: bool = False) -> list[LabeledPassage]:
-    """Labeled passages from train documents only. Synthetic documents are left out unless asked for."""
-    return _split_set(TRAINING_PARTITION, include_synthetic)
+def training_set(include_synthetic: Optional[bool] = None) -> list[LabeledPassage]:
+    """Labeled passages from train documents only. Synthetic documents are left out, except in demo mode."""
+    return _split_set(TRAINING_PARTITION, config.DEMO if include_synthetic is None else include_synthetic)
 
 
-def validation_set(include_synthetic: bool = False) -> list[LabeledPassage]:
+def validation_set(include_synthetic: Optional[bool] = None) -> list[LabeledPassage]:
     """Labeled passages from validation documents only, for choosing settings. Never the test split."""
-    return _split_set(VALIDATION_PARTITION, include_synthetic)
+    return _split_set(VALIDATION_PARTITION, config.DEMO if include_synthetic is None else include_synthetic)
 
 
 def check_training_data(train: list[LabeledPassage], validation: list[LabeledPassage]) -> None:
@@ -89,7 +89,7 @@ def check_training_data(train: list[LabeledPassage], validation: list[LabeledPas
         if outside:
             raise ValueError(f"Learned detectors use only {partition} documents here. Not {partition}: {outside}")
         synthetic = sorted({p.document_id for p in passages if p.synthetic})
-        if synthetic:
+        if synthetic and not config.DEMO:
             raise ValueError(f"Learned detectors use real gold labels only. Synthetic documents: {synthetic}")
     if {p.document_id for p in train} & {p.document_id for p in validation}:
         raise ValueError("A document appears in both train and validation.")

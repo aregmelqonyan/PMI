@@ -30,6 +30,17 @@ a prepared wheel folder instead (`pip install --no-index --find-links <folder> -
 **Frontend development:** run the server as above (`--reload` is fine) and `npm run dev` in `frontend/`
 (http://127.0.0.1:5173, API calls are proxied to port 8000).
 
+## Demo workspace (synthetic, for presentations)
+
+    ./run-demo.sh              # http://127.0.0.1:8001; builds backend/demo-data/ on first use
+    ./run-demo.sh --rebuild    # regenerate it (seeded, identical every time)
+
+`backend/demo/build_demo.py` generates 24 synthetic specifications plus a near-duplicate, gold labels from two
+simulated annotators with adjudication, a split manifest and a trained B1. Demo mode (`ENGIREQ_DEMO=1`) is the only
+mode in which synthetic documents may be split or used for training. It refuses to run on `backend/data/`, and
+every page, export, manifest and model config is labelled as demo data. See `PRESENTATION.md` for a demo script.
+These numbers show the software working; they are not research results.
+
 ## Tests and checks
 
     cd backend && .venv/bin/python -m pytest -q          # unit, integration, characterization (golden) tests
@@ -72,6 +83,7 @@ Only environment variables, referenced by name (locally a `backend/.env` file is
 | `ENGIREQ_UPLOADS_PER_MINUTE` / `ENGIREQ_AI_RUNS_PER_MINUTE` / `ENGIREQ_REQUESTS_PER_MINUTE` | 10 / 5 / 600 | Rate limits per client |
 | `ENGIREQ_TRUST_PROXY` | `false` | Use the first `X-Forwarded-For` address behind a proxy |
 | `ENGIREQ_LOG_LEVEL` | `INFO` | Structured JSON logs on stderr |
+| `ENGIREQ_DEMO` | unset | Demo mode for the synthetic demo workspace only (see above) |
 | `OPENROUTER_API_KEY`, `ENGIREQ_LLM_MODEL` | unset | Enable the AI methods (B3/B4) |
 | `ENGIREQ_SPAN_IOU_THRESHOLD`, `ENGIREQ_SPLIT_SEED`, `ENGIREQ_MIN_*` | see `config.py` | Evaluation settings |
 

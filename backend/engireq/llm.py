@@ -35,6 +35,7 @@ from collections.abc import Callable
 
 import httpx
 
+from . import config as engireq_config
 from . import store
 from .baseline import _TBD, _VAGUE
 from .methods.dataset import context_windows
@@ -486,6 +487,7 @@ def settings(config: RunConfig, examples: list[dict[str, Any]], gate: dict[str, 
     """Everything that defines a run, logged with every call."""
     return {
         "config": asdict(config),
+        "demo": engireq_config.DEMO,
         "method": config.method,
         "decoding": DECODING,
         "context_chars": CONTEXT_CHARS if config.context else 0,

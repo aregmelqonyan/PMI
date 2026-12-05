@@ -37,12 +37,22 @@ function Provider({ reviewer, children }: { reviewer: string; children: (toast: 
 function StatusBanners() {
   const [waking, setWaking] = useState(false);
   const [ephemeral, setEphemeral] = useState(false);
+  const [demo, setDemo] = useState(false);
   useEffect(() => connection.subscribe(setWaking), []);
   useEffect(() => {
-    api.health().then((health) => setEphemeral(health.storage === "ephemeral"), () => undefined);
+    api.health().then((health) => {
+      setEphemeral(health.storage === "ephemeral");
+      setDemo(Boolean(health.demo));
+    }, () => undefined);
   }, []);
   return (
     <>
+      {demo && (
+        <div className="banner banner-demo" role="note">
+          <strong>DEMO</strong>
+          <span>Synthetic documents and labels generated for demonstration. Numbers show the software working, not research results.</span>
+        </div>
+      )}
       {waking && (
         <div className="banner banner-info" role="status" aria-live="polite">
           <RefreshCw size={15} className="spin" />

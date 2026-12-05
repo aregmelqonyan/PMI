@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from typing import Any, Optional
 
-from . import store
+from . import config, store
 
 SPLIT_NAMES = {"train": "Train", "validation": "Validation", "test": "Held-out test", "unassigned": "Unassigned"}
 METHOD_NAMES = {"b0": "B0 rules", "b1": "B1 TF-IDF+LR", "b2": "B2 DistilBERT"}
@@ -58,7 +58,10 @@ def print_report(split: str, json_path: Optional[Path]) -> int:
         return 1
     for warning in result["warnings"]:
         print(f"WARNING: {warning}")
-    print(f"Real (non-synthetic) documents only. Intervals: 95%, document bootstrap. Span IoU threshold {result['span_iou_threshold']}.")
+    if config.DEMO:
+        print(config.DEMO_LABEL)
+    scope = "All demo documents" if config.DEMO else "Real (non-synthetic) documents only"
+    print(f"{scope}. Intervals: 95%, document bootstrap. Span IoU threshold {result['span_iou_threshold']}.")
 
     reported = 0
     for key in list(SPLIT_NAMES) if split == "all" else [split]:

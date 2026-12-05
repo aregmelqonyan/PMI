@@ -248,6 +248,7 @@ export interface Evaluation {
   partition: string;
   documents: number;
   synthetic_documents: number;
+  demo?: boolean;
   detection: Detection;
   review: {
     total_records: number;

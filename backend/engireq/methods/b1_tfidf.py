@@ -113,6 +113,7 @@ def train(train_passages: list[LabeledPassage], validation_passages: list[Labele
 
     run_config = {
         "method": METHOD_VERSION,
+        "demo": config.DEMO,
         "seed": SEED,
         "classifier": "LogisticRegression(class_weight=balanced, solver=liblinear)",
         "search": {

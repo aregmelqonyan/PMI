@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-from . import store
+from . import config, store
 from .methods import b2_distilbert
 from .methods.dataset import context_windows, passages_for_documents, training_set, validation_set
 from .report import print_report
@@ -89,7 +89,7 @@ def predict_command(device: str) -> int:
         print(INSTALL_HINT, file=sys.stderr)
         return 1
     data = store.all_for_evaluation(None, readonly=True)
-    real = {d["id"] for d in data["documents"] if not d["synthetic"]}
+    real = {d["id"] for d in data["documents"] if config.DEMO or not d["synthetic"]}
     try:
         stored = b2_train.predict([p for p in data["passages"] if p["document_id"] in real], b2_train.resolve_device(device))
     except (RuntimeError, b2_distilbert.ModelIntegrityError) as error:

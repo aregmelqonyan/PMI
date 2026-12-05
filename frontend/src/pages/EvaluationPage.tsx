@@ -61,7 +61,12 @@ export default function EvaluationPage() {
         </div>
       </header>
 
-      {data && data.synthetic_documents > 0 && (
+      {data?.demo ? (
+        <div className="notice" role="note">
+          <AlertTriangle size={15} />
+          <span>Demo workspace: every document and label here is synthetic, generated from templates. Training and test share those templates, so learned methods look better than they would on real documents. Use these numbers to show how the evaluation works, never as findings.</span>
+        </div>
+      ) : data && data.synthetic_documents > 0 && (
         <div className="notice">
           <AlertTriangle size={15} />
           <span>{data.synthetic_documents} of {data.documents} documents here are synthetic. Do not report these scores as research results.</span>

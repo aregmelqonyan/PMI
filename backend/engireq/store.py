@@ -9,9 +9,13 @@ from contextlib import contextmanager
 from datetime import datetime, UTC
 from pathlib import Path
 from typing import Any, Optional
+
 from collections.abc import Iterator
 
-DATA_DIR = Path(os.environ.get("ENGIREQ_DATA_DIR", Path(__file__).resolve().parents[1] / "data"))
+from . import config
+
+DEFAULT_DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+DATA_DIR = Path(os.environ.get("ENGIREQ_DATA_DIR") or DEFAULT_DATA_DIR)
 PDF_DIR = DATA_DIR / "pdfs"
 DB_PATH = DATA_DIR / "engireq.sqlite3"
 
@@ -567,11 +571,13 @@ def fewshot_pool() -> dict[str, Any]:
     with connection() as db:
         passages = db.execute(
             f"{_PASSAGE_SELECT} JOIN documents d ON d.id = p.document_id "
-            "WHERE d.partition = 'train' AND d.synthetic = 0 AND d.external_ok = 1 AND p.gold_label IN ('requirement', 'non_requirement')"
+            "WHERE d.partition = 'train' AND (d.synthetic = 0 OR ?) AND d.external_ok = 1 AND p.gold_label IN ('requirement', 'non_requirement')",
+            (int(config.DEMO),),
         ).fetchall()
         records = db.execute(
             "SELECT r.* FROM records r JOIN documents d ON d.id = r.document_id "
-            "WHERE r.method = 'b0' AND d.partition = 'train' AND d.synthetic = 0 AND d.external_ok = 1"
+            "WHERE r.method = 'b0' AND d.partition = 'train' AND (d.synthetic = 0 OR ?) AND d.external_ok = 1",
+            (int(config.DEMO),),
         ).fetchall()
     return {"passages": [{**_passage(p), "document_id": p["document_id"]} for p in passages], "records": [_record(r) for r in records]}
 

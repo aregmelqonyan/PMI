@@ -141,6 +141,12 @@ describe("pages render", () => {
     expect(await screen.findByText(/No labeled passages in this view/)).toBeTruthy();
   });
 
+  it("marks every page as demo data in demo mode", async () => {
+    mockApi.health.mockResolvedValue({ ...health, demo: true });
+    renderAt("/evaluation");
+    expect(await screen.findByText(/Synthetic documents and labels generated for demonstration/)).toBeTruthy();
+  });
+
   it("warns when the server's storage is temporary", async () => {
     mockApi.health.mockResolvedValue({ ...health, storage: "ephemeral" });
     renderAt("/documents");

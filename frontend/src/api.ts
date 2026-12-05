@@ -121,6 +121,7 @@ export interface Health {
   version: string;
   storage: "persistent" | "ephemeral";
   uptime_s: number;
+  demo?: boolean;
 }
 
 export type ExportScope = "approved" | "corrected" | "rejected" | "reviewed" | "all";

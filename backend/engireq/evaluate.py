@@ -355,7 +355,7 @@ def learned_comparison(data: dict[str, Any], names: dict[str, str]) -> dict[str,
 
     partition_of = {d["id"]: d["partition"] for d in data["documents"]}
     sha_of = {d["id"]: d["sha256"] for d in data["documents"]}
-    synthetic = {d["id"] for d in data["documents"] if d["synthetic"]}
+    synthetic = _excluded_synthetic(data)
     real_passages = [p for p in data["passages"] if p["document_id"] not in synthetic]
     b0_originals: dict[str, list[dict]] = {}
     for r in data["records"]:
@@ -552,7 +552,7 @@ def llm_comparison(data: dict[str, Any], names: dict[str, str]) -> dict[str, Any
     Scope: passages every included variant covers, minus every few-shot example passage. A variant with no run in a
     split is left out of that split. Splits with too few real gold labels report counts only.
     """
-    real_documents = {d["id"] for d in data["documents"] if not d["synthetic"]}
+    real_documents = {d["id"] for d in data["documents"]} - _excluded_synthetic(data)
     outputs = {v["key"]: _variant_output(v, data, real_documents) for v in LLM_VARIANTS}
     available = [v for v in LLM_VARIANTS if outputs[v["key"]]]
     if not available:
@@ -641,7 +641,7 @@ def agreement(data: dict[str, Any]) -> dict[str, Any]:
     Spans: on passages both labeled "requirement" and both marked requirements, one-to-one span matching at the
     configured IoU, then agreement on the fields of matched pairs. Intervals resample whole documents.
     """
-    real = {d["id"] for d in data["documents"] if not d["synthetic"]}
+    real = {d["id"] for d in data["documents"]} - _excluded_synthetic(data)
     passages = [p for p in data["passages"] if p["document_id"] in real]
     status_counts: dict[str, int] = {}
     for p in passages:
@@ -703,6 +703,11 @@ def agreement(data: dict[str, Any]) -> dict[str, Any]:
     return result
 
 
+def _excluded_synthetic(data: dict[str, Any]) -> set[str]:
+    """Synthetic documents left out of learned and annotation results; none in demo mode, where all data is synthetic."""
+    return set() if config.DEMO else {d["id"] for d in data["documents"] if d["synthetic"]}
+
+
 def evaluation(partition: Optional[str]) -> dict[str, Any]:
     """Every metric for one partition (or all), from stored labels and outputs only."""
     data = store.all_for_evaluation(partition)
@@ -715,6 +720,7 @@ def evaluation(partition: Optional[str]) -> dict[str, Any]:
         "partition": partition or "all",
         "documents": len(data["documents"]),
         "synthetic_documents": sum(bool(d["synthetic"]) for d in data["documents"]),
+        "demo": config.DEMO,
         "detection": _detection(data["passages"], names, lambda p: p["detected"]),
         "review": _review(b0_records, b0_audit),
         "llm": llm_comparison(everything, all_names),

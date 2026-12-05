@@ -222,7 +222,7 @@ def plan(document_ids: list[str], licence_notes: dict[str, str], seed: int = con
     if missing:
         raise SplitRefused(f"Unknown documents: {missing}")
     synthetic = sorted(d for d in wanted if rows[d]["synthetic"])
-    if synthetic:
+    if synthetic and not config.DEMO:
         raise SplitRefused(f"Synthetic documents never enter a split: {synthetic}")
     previous_notes = {d["id"]: d["licence_note"] for d in previous["documents"]} if previous else {}
     notes = {d: (licence_notes.get(d) or licence_notes.get(rows[d]["filename"]) or previous_notes.get(d) or "").strip() for d in wanted}
@@ -241,6 +241,7 @@ def plan(document_ids: list[str], licence_notes: dict[str, str], seed: int = con
         "previous_manifest": previous["manifest_hash"] if previous else None,
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "seed": seed,
+        "demo": config.DEMO,
         "ratios": config.SPLIT_RATIOS,
         "unit": "whole source documents",
         "duplicate_detection": {

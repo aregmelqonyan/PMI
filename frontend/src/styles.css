@@ -421,3 +421,5 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 .pdf-page.has-selected .hl:not(.selected) { opacity: 0.45; }
 .hl.selected { box-shadow: 0 0 0 2px var(--accent), 0 0 0 4px rgba(15, 110, 120, 0.25); z-index: 2; }
 .queue-item:focus-visible, .chip:focus-visible, .hl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.banner-demo { background: #2b2550; color: #fff; }
+.banner-demo strong { background: #f2c94c; color: #2b2550; padding: 1px 7px; border-radius: 4px; letter-spacing: 0.04em; }
